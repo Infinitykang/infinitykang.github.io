@@ -1,72 +1,850 @@
----
-layout: page
-title: InfinityKang
-subtitle: Software Developer
-use-site-title: true
----
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강다운 — Back-end Engineer</title>
+<meta name="description" content="커머스 서비스의 백엔드를 설계하고 운영해 온 백엔드 엔지니어 강다운의 경력기술서.">
+<meta name="author" content="강다운">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="강다운 — Back-end Engineer">
+<meta property="og:description" content="커머스 백엔드 · 정기결제 · Django/DRF">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='32' y='43' font-size='30' font-family='-apple-system,sans-serif' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+ --bg:#ffffff; --bg-soft:#f7f8fa; --card:#ffffff; --text:#15181e; --muted:#59616e;
+ --line:#e4e7ec; --line-soft:#eef0f4; --accent:#1d4ed8; --accent-2:#0b7a75;
+ --accent-soft:#eef3ff; --shadow:0 1px 2px rgba(16,24,40,.04),0 8px 24px rgba(16,24,40,.06);
+ --radius:14px;
+}
+@media (prefers-color-scheme: dark){
+ :root{
+ --bg:#0e1014; --bg-soft:#141821; --card:#141821; --text:#e9ecf1; --muted:#9aa4b4;
+ --line:#242b36; --line-soft:#1b212b; --accent:#83a8ff; --accent-2:#6ee0d5;
+ --accent-soft:#18223a; --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.25);
+ }
+}
+html{scroll-behavior:smooth}
+::selection{background:var(--accent-soft); color:var(--text)}
+body{
+ margin:0; background:var(--bg); color:var(--text);
+ -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+ font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR","Malgun Gothic",system-ui,"Segoe UI",Roboto,sans-serif;
+ font-size:16px; line-height:1.7; -webkit-text-size-adjust:100%;
+ text-rendering:optimizeLegibility;
+}
+a{color:var(--accent); text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:920px; margin:0 auto; padding:0 22px}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:12px; top:12px; background:var(--card); padding:8px 12px; border-radius:8px; z-index:50}
 
-<div class="posts-list">
-  {% for post in paginator.posts %}
-  <article class="post-preview">
-    <a href="{{ post.url | prepend: site.baseurl }}">
-	  <h2 class="post-title">{{ post.title }}</h2>
+/* top nav */
+.topnav{position:sticky; top:0; z-index:40; background:var(--bg);
+ background:color-mix(in srgb, var(--bg) 88%, transparent);
+ backdrop-filter:saturate(160%) blur(12px); border-bottom:1px solid var(--line-soft)}
+.topnav .inner{max-width:920px; margin:0 auto; padding:0 22px; height:54px; display:flex; align-items:center; gap:18px}
+.brand{font-weight:700; letter-spacing:-.01em; color:var(--text); white-space:nowrap}
+.brand span{color:var(--muted); font-weight:500; margin-left:8px; font-size:.82rem}
+.topnav nav{display:flex; gap:4px; margin-left:auto; overflow-x:auto; scrollbar-width:none}
+.topnav nav::-webkit-scrollbar{display:none}
+.topnav nav a{color:var(--muted); font-size:.86rem; padding:6px 10px; border-radius:8px; white-space:nowrap}
+.topnav nav a:hover{color:var(--text); background:var(--bg-soft); text-decoration:none}
 
-	  {% if post.subtitle %}
-	  <h3 class="post-subtitle">
-	    {{ post.subtitle }}
-	  </h3>
-	  {% endif %}
-    </a>
+/* hero */
+.hero{padding:64px 0 44px; border-bottom:1px solid var(--line-soft)}
+.hero h1 em{font-style:normal}
+.eyebrow{display:inline-block; font-size:.76rem; letter-spacing:.14em; text-transform:uppercase;
+ color:var(--accent); background:var(--accent-soft); padding:5px 11px; border-radius:999px; margin:0 0 18px; font-weight:600}
+.hero h1{margin:0; font-size:clamp(2.1rem,6vw,3.2rem); line-height:1.15; letter-spacing:-.03em; font-weight:800}
+.hero .role{margin:10px 0 0; font-size:clamp(1.05rem,2.6vw,1.3rem); color:var(--accent-2); font-weight:600; letter-spacing:-.01em}
+.hero .sub{margin:14px 0 0; color:var(--muted); font-size:.95rem}
+.contact{list-style:none; display:flex; flex-wrap:wrap; gap:8px 16px; padding:0; margin:22px 0 0}
+.contact li{font-size:.92rem; color:var(--muted)}
+.contact a{color:var(--text); border-bottom:1px solid var(--line)}
+.contact a:hover{color:var(--accent); text-decoration:none; border-color:var(--accent)}
 
-    <p class="post-meta">
-      Posted on {{ post.date | date: "%B %-d, %Y" }}
-    </p>
+/* sections */
+.sec{padding:52px 0; border-bottom:1px solid var(--line-soft); scroll-margin-top:64px}
+.sec:last-of-type{border-bottom:0}
+h2{margin:0 0 22px; font-size:1.5rem; letter-spacing:-.02em; font-weight:750; display:flex; align-items:baseline; gap:12px}
+h2 .num{font-size:.78rem; font-weight:700; color:var(--accent); letter-spacing:.06em;
+ background:var(--accent-soft); padding:3px 8px; border-radius:6px; transform:translateY(-2px)}
+.prose{font-size:.98rem; color:var(--text)}
+.prose p{margin:0 0 14px}
+.prose p:last-child{margin-bottom:0}
 
-    <div class="post-entry-container">
-      {% if post.image %}
-      <div class="post-image">
-        <a href="{{ post.url | prepend: site.baseurl }}">
-          <img src="{{ post.image }}">
-        </a>
-      </div>
-      {% endif %}
-      <div class="post-entry">
-        {{ post.excerpt | strip_html | xml_escape | truncatewords: site.excerpt_length }}
-        {% assign excerpt_word_count = post.excerpt | number_of_words %}
-        {% if post.content != post.excerpt or excerpt_word_count > site.excerpt_length %}
-          <a href="{{ post.url | prepend: site.baseurl }}" class="post-read-more">[Read&nbsp;More]</a>
-        {% endif %}
-      </div>
-    </div>
+/* highlights */
+.hl-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:14px}
+.hl{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:18px 18px 16px;
+ box-shadow:var(--shadow); border-top:3px solid var(--accent)}
+.hl-title{margin:0 0 8px; font-weight:700; font-size:.97rem; letter-spacing:-.01em}
+.hl-body{margin:0; color:var(--muted); font-size:.9rem; line-height:1.62}
 
-    {% if post.tags.size > 0 %}
-    <div class="blog-tags">
-      Tags:
-      {% if site.link-tags %}
-      {% for tag in post.tags %}
-      <a href="{{ site.baseurl }}/tags#{{- tag -}}">{{- tag -}}</a>
-      {% endfor %}
-      {% else %}
-        {{ post.tags | join: ", " }}
-      {% endif %}
-    </div>
-    {% endif %}
+/* stack */
+.stack{display:flex; flex-direction:column; gap:2px}
+.stack-row{display:grid; grid-template-columns:150px 1fr; gap:14px; padding:14px 0; border-bottom:1px dashed var(--line-soft)}
+.stack-row:last-child{border-bottom:0}
+.stack-label{font-weight:700; font-size:.9rem; color:var(--text); padding-top:2px}
+.stack-tags{display:flex; flex-wrap:wrap; gap:6px}
+.tag{font-size:.82rem; color:var(--text); background:var(--bg-soft); border:1px solid var(--line);
+ border-radius:999px; padding:3px 10px; white-space:nowrap}
 
-   </article>
-  {% endfor %}
+/* jobs */
+.jobs{display:flex; flex-direction:column; gap:12px}
+.job{display:flex; align-items:center; gap:16px; padding:18px 20px; background:var(--card);
+ border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); color:inherit}
+.job:hover{text-decoration:none; border-color:var(--accent); transform:translateY(-1px); transition:all .15s ease}
+.job-main{flex:1; min-width:0}
+.job-company{margin:0; font-weight:700; font-size:1.02rem; letter-spacing:-.01em}
+.job-role{margin:2px 0 0; color:var(--muted); font-size:.88rem}
+.job-period{margin:0; font-variant-numeric:tabular-nums; color:var(--muted); font-size:.86rem; white-space:nowrap}
+
+/* company */
+.company-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 14px; margin-bottom:4px}
+.company-name{margin:0; font-size:1.35rem; font-weight:750; letter-spacing:-.02em}
+.company-name .eng{font-size:.8rem; font-weight:500; color:var(--muted); letter-spacing:0}
+.company-period{margin:0; color:var(--accent); font-size:.88rem; font-weight:600; font-variant-numeric:tabular-nums}
+.company-role{margin:2px 0 0; color:var(--muted); font-size:.9rem}
+.company-intro{margin:14px 0 0; font-size:.95rem}
+.company-body{margin-top:26px; display:flex; flex-direction:column; gap:30px}
+.group h3{margin:0 0 6px; font-size:1.05rem; font-weight:700; letter-spacing:-.01em;
+ padding-left:12px; border-left:3px solid var(--accent)}
+.group-intro{margin:6px 0 0; color:var(--muted); font-size:.92rem; padding-left:15px}
+.group{display:flex; flex-direction:column; gap:14px}
+
+.project{background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+ padding:20px 22px; box-shadow:var(--shadow)}
+.project h4{margin:0; font-size:.99rem; font-weight:700; letter-spacing:-.01em; line-height:1.45}
+.meta{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:8px 0 0}
+.meta .period{font-size:.8rem; font-variant-numeric:tabular-nums; color:var(--muted); font-weight:600}
+.chip{font-size:.74rem; color:var(--accent-2); background:var(--accent-soft); border-radius:5px; padding:1px 7px; font-weight:600}
+.project-body{margin-top:12px; font-size:.92rem}
+.project-body p{margin:0 0 10px}
+ul{margin:0; padding-left:1.15em}
+li{margin:0 0 7px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--muted)}
+li.result{list-style:none; margin-left:-1.15em; padding:8px 10px; background:var(--bg-soft);
+ border-radius:8px; color:var(--muted); font-size:.88rem; display:flex; gap:8px}
+li.result .arrow{color:var(--accent-2); font-weight:700; flex:none}
+.role-line{margin:0 0 10px; color:var(--muted); font-size:.88rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:.86em;
+ background:var(--bg-soft); border:1px solid var(--line-soft); border-radius:5px; padding:1px 5px}
+
+/* table */
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:.92rem}
+th,td{text-align:left; padding:10px 12px; border-bottom:1px solid var(--line-soft)}
+th{font-size:.8rem; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+
+/* education */
+.edu ul{padding-left:1.1em}
+
+/* footer */
+.site-footer{padding:34px 0 60px; color:var(--muted); font-size:.86rem}
+.site-footer .inner{display:flex; flex-wrap:wrap; gap:10px 20px; align-items:center; justify-content:space-between}
+.site-footer a{color:var(--muted); border-bottom:1px solid var(--line)}
+.site-footer a:hover{color:var(--accent); text-decoration:none; border-color:var(--accent)}
+
+@media (max-width:640px){
+ body{font-size:15.5px}
+ .hero{padding:46px 0 30px}
+ .sec{padding:40px 0}
+ .stack-row{grid-template-columns:1fr; gap:6px}
+ .job{flex-direction:column; align-items:flex-start; gap:6px}
+ .project{padding:18px}
+ .brand span{display:none}
+ h2{font-size:1.3rem}
+}
+
+@media print{
+ :root{--bg:#fff; --bg-soft:#fff; --card:#fff; --text:#000; --muted:#444; --line:#ccc; --line-soft:#ddd; --accent:#000; --accent-2:#000; --accent-soft:#eee; --shadow:none}
+ .topnav,.skip{display:none}
+ body{font-size:10.5pt; line-height:1.5}
+ .wrap{max-width:none; padding:0}
+ .hero{padding:0 0 12pt}
+ .sec{padding:14pt 0; break-inside:auto}
+ .project,.hl,.job{break-inside:avoid; border:1px solid #ccc; box-shadow:none}
+ .company-body{gap:12pt}
+ a{color:#000; text-decoration:none}
+ li.result{background:none; border-left:2px solid #999}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+
+<header class="topnav">
+ <div class="inner">
+ <a class="brand" href="#top">강다운<span>Back-end Engineer</span></a>
+ <nav aria-label="목차"><a href="#profile">프로필</a><a href="#highlights">주요 성과</a><a href="#stack">기술</a><a href="#career">경력</a><a href="#education">학력</a><a href="mailto:dwkang87@gmail.com">연락</a></nav>
+ </div>
+</header>
+
+<main id="main">
+<div class="wrap">
+
+ <section class="hero" id="top">
+ <p class="eyebrow">경력기술서</p>
+ <h1>강다운</h1>
+ <p class="role">Back-end Engineer</p>
+ <p class="sub">경력기술서 (모노랩스 · 버드뷰 · 시지온)</p>
+ <ul class="contact">
+ <li><a href="mailto:dwkang87@gmail.com">dwkang87@gmail.com</a></li>
+ <li><a href="https://github.com/Infinitykang" target="_blank" rel="noopener">github.com/Infinitykang</a></li>
+ </ul>
+ </section>
+
+<section id="profile" class="sec">
+<h2><span class="num">01</span>프로필</h2>
+<div class="prose">
+<p>커머스 서비스의 백엔드를 설계하고 운영해 온 백엔드 엔지니어입니다. 2020년부터 2024년까지 모노랩스에서 개인맞춤형 건강기능식품 정기구독 서비스 'IAM'의 커머스 백엔드를 Django·DRF로 구축하며 정기결제·쿠폰·바우처·B2B 복지몰 정산까지 커머스 전 영역을 맡았고, 2023년에는 방문 케어 매칭 서비스 '케어플래닛'의 백엔드를 단독으로 설계하고 개발했습니다. 그 앞에는 2016년 버드뷰에 합류해 '화해' 앱 개발로 서비스를 익힌 뒤 백엔드 체계를 Django·DRF로 이관하는 결정과 20여 개 프로젝트의 API 설계·운영을 맡았고, 2010년 시지온에서 SNS 댓글 솔루션 LiveRe를 Ver.5부터 Ver.8까지 프론트엔드와 백엔드에 걸쳐 개발했습니다. 결제 파이프라인 병렬화, 캐시 도입을 통한 성능 개선, 모니터링·자동 배포 체계 구축처럼 서비스가 안정적으로 버티는 바닥을 만드는 일에 강합니다.</p>
 </div>
+</section>
+<section id="highlights" class="sec">
+<h2><span class="num">02</span>주요 성과</h2>
+<div class="hl-grid">
+<div class="hl"><p class="hl-title">IAM 정기구독 커머스 백엔드</p><p class="hl-body">2020.11부터 2024.07까지 커머스 백엔드(vitamin_store)에 1,500여 개 커밋, 정기결제·쿠폰·바우처·B2B 정산을 Django·DRF로 구축·운영</p></div>
+<div class="hl"><p class="hl-title">케어플래닛 백엔드 단독 구축</p><p class="hl-body">2023.04–2023.07 3개월 반 동안 첫 커밋부터 175개 커밋·PR 43건으로 방문 케어 매칭 서비스 백엔드 신규 개발</p></div>
+<div class="hl"><p class="hl-title">모노랩스 백엔드 코드 리뷰</p><p class="hl-body">재직 중 백엔드 PR 1,200건 중 1,062건 리뷰, 2023년에는 515건 중 509건</p></div>
+<div class="hl"><p class="hl-title">화해 서비스 성능 개선</p><p class="hl-body">AWS Memcached 캐시 적용으로 트래픽 증가 시 기존 대비 30% 여유 확보</p></div>
+<div class="hl"><p class="hl-title">화해 쇼핑 결제 오류 개선</p><p class="hl-body">Celery 병렬 처리로 PG 응답 지연에 따른 결제 상태 불일치 해소</p></div>
+<div class="hl"><p class="hl-title">KB국민은행 드림톡</p><p class="hl-body">SNS 계정 연동 적금 상품으로 2014년까지 약 12,000여 개 계좌, 누적 적금 약 560억 원</p></div>
+<div class="hl"><p class="hl-title">한국타이어 응원 댓글 이벤트</p><p class="hl-body">50일간 약 14만 건 참여한 즉석 당첨 모듈</p></div>
+</div>
+</section>
+<section id="stack" class="sec">
+<h2><span class="num">03</span>기술 스택</h2>
+<div class="stack">
+<div class="stack-row"><div class="stack-label">Back-end</div><div class="stack-tags"><span class="tag">Python</span><span class="tag">Django</span><span class="tag">Django REST Framework</span><span class="tag">Celery</span><span class="tag">Django-Q</span><span class="tag">Starlette</span><span class="tag">Node.js(Express)</span><span class="tag">Java(JSP)</span></div></div>
+<div class="stack-row"><div class="stack-label">Data · Cache</div><div class="stack-tags"><span class="tag">MySQL</span><span class="tag">Redis</span><span class="tag">Memcached</span></div></div>
+<div class="stack-row"><div class="stack-label">Infra · DevOps</div><div class="stack-tags"><span class="tag">AWS(EC2, ECS, S3, CloudWatch, Kinesis Firehose)</span><span class="tag">Docker</span><span class="tag">RabbitMQ</span><span class="tag">Nginx</span><span class="tag">Tomcat</span><span class="tag">Apache</span><span class="tag">Linux</span><span class="tag">Zabbix</span><span class="tag">Sentry</span><span class="tag">GitHub Actions</span></div></div>
+<div class="stack-row"><div class="stack-label">External</div><div class="stack-tags"><span class="tag">아임포트(포트원)</span><span class="tag">나이스페이</span><span class="tag">카카오페이</span><span class="tag">네이버페이</span><span class="tag">토스페이먼츠</span><span class="tag">클레이풀</span><span class="tag">이지웰</span><span class="tag">카카오 알림톡(BizM)</span><span class="tag">Firebase FCM</span></div></div>
+<div class="stack-row"><div class="stack-label">Front-end</div><div class="stack-tags"><span class="tag">JavaScript</span><span class="tag">jQuery</span><span class="tag">HTML</span><span class="tag">CSS</span></div></div>
+<div class="stack-row"><div class="stack-label">Mobile</div><div class="stack-tags"><span class="tag">Android(Java, JNI)</span><span class="tag">iOS(Objective-C)</span></div></div>
+<div class="stack-row"><div class="stack-label">Collaboration</div><div class="stack-tags"><span class="tag">Git(GitHub)</span><span class="tag">Jira</span><span class="tag">Trello</span><span class="tag">Slack</span><span class="tag">Agile</span></div></div>
+</div>
+</section>
+<section id="career" class="sec">
+<h2><span class="num">04</span>경력</h2>
+<div class="jobs">
+<a class="job" href="#company-1"><div class="job-main"><p class="job-company">(주)모노랩스 (monolabs)</p><p class="job-role">백엔드 개발자 · 개발팀</p></div><p class="job-period">2020.01 – 2024.07</p></a>
+<a class="job" href="#company-2"><div class="job-main"><p class="job-company">(주)버드뷰 — 화해</p><p class="job-role">백엔드 개발자 · 개발팀</p></div><p class="job-period">2016.03 – 2019.11</p></a>
+<a class="job" href="#company-3"><div class="job-main"><p class="job-company">(주)시지온 — LiveRe</p><p class="job-role">개발책임 · R&amp;D</p></div><p class="job-period">2010.04 – 2014.04</p></a>
+</div>
+</section>
+<section id="company-1" class="sec company">
+<div class="company-head"><h2 class="company-name">(주)모노랩스 <span class="eng">monolabs</span></h2><p class="company-period">2020.01 – 2024.07</p></div>
+<p class="company-role">백엔드 개발자 · 개발팀</p>
+<p class="company-intro">개인맞춤형 건강기능식품 정기구독 서비스 'IAM'의 커머스 백엔드를 맡았습니다. 2020년 상반기에는 초기 백엔드의 제품·자재·재고 모델과 어드민을 만들었고, 그해 11월부터 커머스 백엔드를 vitamin_store로 새로 구축해 2024년 7월까지 정기결제·쿠폰·바우처·주문·물류·B2B 복지몰 정산의 백엔드를 개발하고 운영했습니다. 2023년 4월부터 7월까지는 방문 케어 매칭 서비스 '케어플래닛'의 백엔드를 혼자 설계하고 개발했습니다.</p>
 
-{% if paginator.total_pages > 1 %}
-<ul class="pager main-pager">
-  {% if paginator.previous_page %}
-  <li class="previous">
-    <a href="{{ paginator.previous_page_path | prepend: site.baseurl | replace: '//', '/' }}">&larr; Newer Posts</a>
-  </li>
-  {% endif %}
-  {% if paginator.next_page %}
-  <li class="next">
-    <a href="{{ paginator.next_page_path | prepend: site.baseurl | replace: '//', '/' }}">Older Posts &rarr;</a>
-  </li>
-  {% endif %}
+<div class="company-body">
+<div class="group">
+<h3>IAM — 정기구독 커머스</h3>
+<article class="project">
+<h4>매출·섭취 데이터 파이프라인</h4>
+<p class="meta"><span class="period">2024.04 – 2024.05</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>주문 데이터를 Kinesis Firehose로 보내는 모듈을 만들어 매출 데이터를 청크로 나눠 전송하고, 기업 부담금 항목을 함께 실었습니다. SDK가 요구하는 base64 인코딩을 걷어내 데이터가 그대로 적재되도록 고쳤습니다.</li>
+<li>섭취 확인 데이터도 같은 방식으로 보내되, Firehose 클라이언트를 호출마다 만들지 않도록 생성 위치를 정리했습니다.</li>
 </ul>
-{% endif %}
+</div>
+</article>
+<article class="project">
+<h4>선결제 바우처(상품권) 시스템</h4>
+<p class="meta"><span class="period">2023.10 – 2024.07</span><span class="chip">Back-end</span><span class="chip">73개 커밋</span></p>
+<div class="project-body">
+<ul>
+<li>여러 회차를 미리 결제하는 선결제 바우처를 모델부터 새로 설계했습니다. 바우처 사용자(잔액 누계)와 결제 이력(차감·복원) 모델을 두고, 회차별 차감액과 남은 잔액을 함께 관리했습니다.</li>
+<li>최초 생성, 상품 구성 변경, 부분 환불, 추가 결제를 각각 처리하고, 어드민에서 주문을 취소하면 차감된 잔액을 역순으로 복원하도록 만들었습니다. 생산이 완료된 주문은 취소할 수 없도록 막았습니다.</li>
+<li>바우처 쿠폰으로 0원이 된 주문을 취소할 때는 실제 결제 이력을 기준으로 금액을 계산하도록 정합성을 맞췄습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>정기구독과 따로 운용되던 선결제 상품을 같은 주문·결제 흐름 안으로 들여왔습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>섭취 알림톡 기반 리텐션</h4>
+<p class="meta"><span class="period">2022.10 – 2023.03</span><span class="chip">Back-end</span><span class="chip">84개 커밋</span></p>
+<div class="project-body">
+<ul>
+<li>카카오 알림톡으로 하루 두 번(식후·자기 전) 섭취를 알리고 '꿀꺽' 버튼으로 섭취를 기록하는 흐름을, 발송 예약과 발송 이력까지 남기는 구조로 다시 만들었습니다.</li>
+<li>정기구독 주문에서 섭취 알림 세트를 만들고, BizM 예약발송 등록·취소·발송 확인 스케줄러를 붙였습니다. 대상 건이 많아 bulk_create·bulk_update로 처리하고 발송 상태를 로그로 남겼습니다.</li>
+<li>전날 알림으로 미리 섭취한 경우 당일 예약을 취소하고, 연속 섭취일수를 식후·자기 전으로 나눠 계산하도록 모델을 분리했습니다. 수신거부·설정 변경 챗봇 스킬도 이 구조에 맞춰 붙였습니다.</li>
+<li>기업 고객에게 보내는 섭취 리포트를 엑셀로 만들어 메일로 보내는 배치를 만들었습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>2022년 12월 한 달에 60개 커밋을 이 작업에 넣었습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>B2B 복지몰(이지웰) 연동</h4>
+<p class="meta"><span class="period">2022.07 – 2022.09</span><span class="chip">Back-end</span><span class="chip">71개 커밋</span></p>
+<div class="project-body">
+<ul>
+<li>이지웰 복지몰의 대칭키 암호화 요청을 처리하는 모듈을 만들고, 복호화한 회원 정보를 카카오 로그인 계정과 연결해 비즈니스 회원으로 등록했습니다.</li>
+<li>재직자 확인, 포인트 잔액 조회, 포인트 선사용, 배송완료 통보를 커맨드 코드로 나눠 API 클라이언트를 만들고, 포인트 100% 결제는 배포용 쿠폰 대신 커스텀 할인으로 처리하도록 바꿨습니다.</li>
+<li>정기구독 배치에서 재직자 여부를 확인해 퇴직·베네핏 종료 회원은 결제일을 미루도록 했고, 실패한 처리를 되돌리는 롤백 태스크(Django-Q)를 붙였습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>복지몰 주문이 일반 정기구독과 같은 재고·배송 흐름을 타도록 연결했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>로그인·회원·약관</h4>
+<p class="meta"><span class="period">2022.04 – 2024.07</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>카카오·애플·구글 로그인을 하나의 인증 모듈로 묶어 id_token을 검증하도록 만들고, 공개키를 캐싱했습니다. 애플 공개키 교체 주기가 짧아 캐시 주기를 7일에서 1일로 줄였습니다.</li>
+<li>회원 PK를 휴대폰 번호에서 UUID로 바꾸고, 소셜 계정이 달라도 같은 휴대폰 인증을 거치면 한 회원으로 묶이도록 했습니다.</li>
+<li>이용약관과 약관 동의 이력 모델을 만들고, 앱 로그인 응답에 약관 목록과 동의 여부를 함께 내려주도록 했습니다. 회원 탈퇴 API에는 사유를 받고 구독을 비활성화하도록 했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>인증 방식이 늘어나는 동안에도 회원을 식별하는 기준이 흔들리지 않도록 정리했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>휴면 고객 분리 보관</h4>
+<p class="meta"><span class="period">2022.01 – 2022.08</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>장기 미이용 고객을 별도 스키마로 옮기는 dormant 앱을 만들고, DB 라우터로 원본 데이터와 분리했습니다. 이관 대상 산정, 이관, 복원, 복원 취소를 커맨드와 모듈로 나눠 처리했습니다.</li>
+<li>로그인할 때 휴면 대상 여부를 확인해 자동으로 복원하고, 휴면 예정·이관 안내 알림톡을 붙였습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>개인정보 보관 정책에 맞춰 운영 DB와 휴면 데이터를 물리적으로 분리했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>운영 안정화와 코드 품질</h4>
+<p class="meta"><span class="period">2021.07 – 2024.07</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>뷰 공통 예외 데코레이터를 만들어 에러 응답 형식을 통일하고, 클레이풀 등 외부 API가 5XX를 돌려주면 슬랙으로 알림을 받도록 했습니다. 정기구독 배치의 예외 지점에는 Sentry capture_exception()을 붙였습니다.</li>
+<li>테스트 팩토리와 테스트 코드를 붙여 구독·멤버십·쿠폰·바우처 로직을 검증했습니다.</li>
+<li>2023년부터는 주문·고객·결제·쿠폰을 도메인 패키지로 나눠 모듈화했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>정기결제 배치와 배포, 장애 추적이 사람 손을 덜 타도록 정리했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>주문·물류와 MES 연동</h4>
+<p class="meta"><span class="period">2021.05 – 2023.11</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>중국 판매분과 글로벌 주문을 엑셀(XLSX)로 일괄 등록하는 기능을 만들고, 이후 벌크 등록을 리뉴얼했습니다. 주문 상태 이력, 주문 미루기, 배송지 변경을 외부 커머스(MES) 주문에도 맞춰 처리했습니다.</li>
+<li>어드민에서 주문 배송지를 바꾸면 구독 배송지도 함께 갱신되도록 했고, 배송 상태 칼럼의 자료형과 값 매핑 오류를 정리했습니다.</li>
+<li>MES 주문 상태를 모니터링하는 슬랙 알림을 붙여 운영에서 이상을 바로 볼 수 있게 했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>자체 채널과 외부 채널(MES) 주문이 같은 상태 모델로 관리되도록 맞췄습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>멤버십·B2B 회원과 기업 정산</h4>
+<p class="meta"><span class="period">2021.02 – 2024.07</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>일반·비즈니스 회원, 임직원·가족 할인, 브랜드별 할인 맵을 모델로 나누고 주문 생성 시 적용 조건을 정리했습니다. 비즈니스 회원 여부는 휴대폰 번호 형식과 무관하게 phonenumbers로 판정했습니다.</li>
+<li>기업 부담금과 사용자 부담금을 나눠 계산하고, 그 값을 매출 데이터에 함께 실어 보냈습니다. 멤버십 등급별로 조합 상품 캐시 키를 달리해 다른 등급의 가격이 섞이지 않도록 했습니다.</li>
+<li>2024년에는 멤버십 활성화·비활성화 처리 방식과 관리자 화면을 함께 개편했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>회원 유형과 할인 종류가 늘어도 혜택 계산이 한곳에서 결정되도록 했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>결제 실패와 콜백 처리 정합성</h4>
+<p class="meta"><span class="period">2021.01 – 2024.06</span><span class="chip">Back-end</span><span class="chip">결제 안정화</span></p>
+<div class="project-body">
+<ul>
+<li>결제 실패 건은 결제일을 하루 미루어 재시도하고, 실패 알림톡에 실패 사유와 재결제 예정을 함께 담아 보내도록 했습니다.</li>
+<li>100% 할인으로 결제금액이 0원인 주문은 결제수단 확인 단계를 건너뛰도록 체크아웃과 결제 직전 재확인 로직 양쪽에 분기를 넣었습니다.</li>
+<li>결제 콜백에서 주문 조회·취소·상태 반영을 하나의 트랜잭션으로 묶고, 주문 데이터를 외부(Kinesis Firehose)로 보낼 때 실패를 로깅하도록 했습니다. PG가 4XX를 돌려줄 때 응답 데이터와 상태 코드가 뒤바뀌던 오류도 수정했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>결제 상태와 주문 상태가 어긋나는 경우를 줄이는 방향으로 콜백 구조를 정리했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>결제수단 다변화와 빌링키 관리</h4>
+<p class="meta"><span class="period">2020.12 – 2024.07</span><span class="chip">Back-end</span><span class="chip">결제 연동</span></p>
+<div class="project-body">
+<ul>
+<li>나이스페이 직접 연동(2020.12)에서 시작해 아임포트(현 포트원) 기반 정기결제에 카카오페이·네이버페이·토스페이먼츠를 차례로 붙였습니다.</li>
+<li>결제수단 등록·조회·삭제 API를 만들고, PG 응답의 pg_provider 값에 따라 빌링키를 등록할 billing_method를 매핑하는 분기를 정리했습니다. 네이버페이 결제수단을 다시 등록할 때는 기존 포트원 빌링키를 지우고 새로 등록하도록 했습니다.</li>
+<li>결제 취소는 결제가 완료된 주문만 대상으로 하고, 부분 취소일 때는 PG에 취소 금액을 반드시 넘기도록 정리했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>결제수단이 4종으로 늘어난 뒤에도 승인·취소·재등록이 같은 코드 경로에서 처리되도록 유지했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>쿠폰과 프로모션</h4>
+<p class="meta"><span class="period">2020.12 – 2024.07</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>배포용 쿠폰에 지속형·일회형·기간형 타입을 두고, 사용 가능 여부를 판정하는 로직에 클레이풀 쿠폰의 활성화 여부와 기간 조건을 넣었습니다. 쿠폰 코드 발급·사용 이력을 히스토리 모델로 남겼습니다.</li>
+<li>쿠폰 QR 이미지를 S3에 올려 배포할 수 있게 했고, 정기구독 주문에는 지속가능형(정기배송) 쿠폰만 적용되도록 조건을 분리했습니다.</li>
+<li>프로모션 할인과 기업용 커스텀 할인을 나눠 합산 규칙을 정리하고, VIP 쿠폰은 1회 구매로 고정했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>쿠폰 종류가 늘어나는 동안에도 주문 금액이 하나의 규칙을 따르도록 했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>장바구니와 체크아웃</h4>
+<p class="meta"><span class="period">2020.11 – 2021.05</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>제품코드(pu_cd) 기준으로 장바구니에 담고 빼는 API와 검증 로직을 만들고, 담을 수 있는 아이템을 12개로 제한했습니다. 장바구니는 캐시에 두고 쿠폰·할인·배송비를 계산하는 모듈로 금액 계산을 한곳에 모았습니다.</li>
+<li>100% 쿠폰으로 끝나는 현장 결제를 위해 결제수단을 필수 항목에서 빼고, 주문 메타에 온라인·오프라인 구분과 매장 코드를 남겼습니다.</li>
+<li>매장 정보 API와 매니저 로그인을 추가해 키오스크(매장) 화면이 웹과 같은 체크아웃을 쓰도록 했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>웹과 매장 주문이 같은 장바구니·금액 계산을 타게 되었습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>정기구독 커머스 백엔드 구축 — vitamin_backend에서 vitamin_store로</h4>
+<p class="meta"><span class="period">2020.11 – 2021.01</span><span class="chip">Back-end</span><span class="chip">설계</span><span class="chip">개발</span></p>
+<div class="project-body">
+<ul>
+<li>2020년 11월 27일 "체크아웃 시 기본통화 적용" 커밋으로 시작해, 기존 vitamin_backend의 제품·자재·재고 중심 구조에서 커머스 기능을 떼어내 정기구독 결제·주문·쿠폰을 담는 백엔드를 새로 세웠습니다.</li>
+<li>매일 결제 대상(다음 결제 예정일)을 조회하는 구독 배치 커맨드와 crontab을 만들고, 결제가 실패하면 결제일을 하루 미루어 다시 시도하도록 했습니다. 같은 달에 이미 결제된 이력이 있으면 중복 결제를 막았습니다.</li>
+<li>구독 상태와 결제 동작(결제·취소)을 히스토리 모델로 남기고, 결제 성공·실패 알림톡을 붙였습니다. 결제금액이 0원인 주문(100% 쿠폰)은 결제수단 없이 통과하도록 분기했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>2021년 1월 한 달에 81개 커밋을 넣으며 정기구독 결제·재결제·알림의 기본 흐름을 완성했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>어드민·백오피스</h4>
+<p class="meta"><span class="period">2020.06 – 2024.07</span><span class="chip">Back-end</span></p>
+<div class="project-body">
+<ul>
+<li>2020년 초기 백엔드에서 Django Admin을 오버라이딩해 주문·매출·재고 대시보드를 만들고, 제품·자재·재고를 중첩 인라인으로 관리하도록 구성했습니다.</li>
+<li>2021년에는 약국용 어드민을 새로 만들었습니다. 주문 목록·상세, 정산 권한, 일별·월별 매출 집계를 API로 제공했습니다.</li>
+<li>이어 키오스크(매장) 어드민, 배포용 쿠폰 어드민, 바우처 사용자·결제 내역 어드민을 만들고, 2024년에는 서비스 카테고리·사업회원 필터와 JSON 위젯을 붙였습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>운영 담당자가 코드를 거치지 않고 주문·구독·상품을 다룰 수 있는 범위를 넓혔습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="group">
+<h3>케어플래닛 — 방문 케어 매칭 (백엔드 단독)</h3>
+<div class="group-intro"><p>2023년 4월 저장소 초기 커밋부터 7월까지 3개월 반 동안, 방문 케어 매칭 서비스의 백엔드를 처음부터 혼자 설계하고 개발했습니다. 서비스 API와 운영 어드민을 같은 코드베이스에서 만들고, 회원·매칭·일정·푸시 도메인을 이 기간에 모두 세웠습니다.</p></div>
+<article class="project">
+<h4>푸시 알림</h4>
+<p class="meta"><span class="period">2023.06 – 2023.07</span><span class="chip">Back-end 단독</span><span class="chip">20개 커밋</span></p>
+<div class="project-body">
+<ul>
+<li>Firebase Admin을 붙여 기기별 FCM 토큰을 저장하는 모델과 토큰 갱신 API를 만들었습니다. 기기 설정에 따라 토큰이 1,100자까지 들어와 칼럼 길이를 1,500자로 늘렸습니다.</li>
+<li>공지·마케팅·승인·매칭대기·방문일정 등 12종의 푸시 타입을 Enum으로 정의하고, 사용자별 알림 목록과 발송 이력 모델을 설계했습니다. 알림 읽음 처리를 위해 발송 시점 키를 함께 저장했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>매칭·일정 변경이 사용자 알림으로 이어지고, 어떤 알림이 나갔는지 이력으로 남도록 했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>방문 케어 매칭과 일정</h4>
+<p class="meta"><span class="period">2023.05 – 2023.07</span><span class="chip">Back-end 단독</span><span class="chip">32개 커밋</span></p>
+<div class="project-body">
+<ul>
+<li>매칭대기·점유·확정 상태를 두고, 케어 일정 목록과 매칭대기 목록을 상태 기준으로 나눠 조회하도록 API를 만들었습니다.</li>
+<li>두 매니저가 같은 일정을 동시에 점유하거나 확정하는 문제를 막기 위해 상태를 확인하고, 어긋나면 ValidationError를 내도록 했습니다. 일정 변경 API는 상태 변경과 방문일 변경을 한 엔드포인트로 합쳤습니다.</li>
+<li>케어플랜·서비스 목록, 방문 가능 지역(법정동 코드), 일정 금액 항목을 모델에 넣고, 매니저별 연·월 필터와 서비스 필터를 붙였습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>매칭부터 확정까지 상태가 한 방향으로만 흐르도록 도메인 규칙을 코드로 고정했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>어드민과 공통 기반</h4>
+<p class="meta"><span class="period">2023.05 – 2023.07</span><span class="chip">Back-end 단독</span></p>
+<div class="project-body">
+<ul>
+<li>Starlette Admin을 프로젝트에 맞게 고쳐, 커스텀 Enum 필드가 선택 상태를 유지하고 라벨로 보이도록 필드와 폼 템플릿을 작성했습니다.</li>
+<li>관리자·회원·케어플랜·운영 관리, 사용자 일정·서비스 관리, 사용자 프로필 업로드까지 어드민 화면을 구성했습니다.</li>
+<li>공통 CRUD 믹스인과 예외 응답 핸들러를 만들어 앱에서 토스트로 띄울 메시지를 내려주도록 했고, S3 업로드 모듈과 이미지 업로드 API를 붙였습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>운영자가 매니저·일정·플랜을 직접 관리할 수 있는 화면을 백엔드와 함께 만들었습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>백엔드 신규 설계·개발</h4>
+<p class="meta"><span class="period">2023.04 – 2023.07</span><span class="chip">Back-end 단독</span><span class="chip">175개 커밋</span><span class="chip">PR 43건</span></p>
+<div class="project-body">
+<ul>
+<li>회원(케어매니저)과 케어플랜, 방문일정과 매칭, 푸시, 법정동까지 서비스에 필요한 도메인을 모델과 API로 설계했습니다.</li>
+<li>Starlette 기반 API 서버에 Starlette Admin을 붙여, 서비스 API와 운영 어드민을 같은 코드베이스에서 운영할 수 있게 구성했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>회원가입부터 매니저 등록, 매칭, 방문일정 확정, 알림까지 실제로 도는 백엔드를 3개월 반 만에 세웠습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>인증과 회원</h4>
+<p class="meta"><span class="period">2023.04 – 2023.06</span><span class="chip">Back-end 단독</span></p>
+<div class="project-body">
+<ul>
+<li>JWT 생성·검증·갱신을 공통 모듈로 만들고, 여러 API가 같은 방식으로 토큰을 검사하도록 정리했습니다. 갱신 응답 구조와 토큰 만료 예외도 함께 맞췄습니다.</li>
+<li>네이버 클라우드 플랫폼 문자 발송으로 휴대폰 본인인증을 붙이고, 인증번호를 Redis에 3분간 캐싱했습니다. 서로 다른 SNS로 로그인해도 인증된 휴대폰 번호를 기준으로 한 회원으로 묶이도록 했습니다.</li>
+<li>주민등록번호·계좌번호는 암호화해 저장하고, 회원 PK는 UUID로 두었습니다. 케어매니저의 활동 지역·가능 시간·계좌·은행 정보 모델을 함께 설계했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>회원가입부터 매니저 등록까지 한 흐름으로 이어지도록 인증·회원 모델을 세웠습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="group">
+<h3>협업 · 품질</h3>
+<article class="project">
+<h4>백엔드 코드 리뷰</h4>
+<p class="meta"><span class="period">2020.06 – 2024.07</span><span class="chip">Back-end</span><span class="chip">리뷰</span></p>
+<div class="project-body">
+<ul>
+<li>재직 중 백엔드 PR 1,200건 중 1,062건에 리뷰어로 지정되어 리뷰했습니다. 2023년에는 515건 중 509건으로 사실상 모든 백엔드 PR을 검토했습니다. 리뷰한 변경량은 약 16만 줄, 파일 4,225건입니다.</li>
+<li>팀의 커밋 메시지 규칙(Add:·Fix:·Update:)과 develop → master → release 브랜치 흐름을 기준으로 리뷰하며 그 흐름을 유지했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>팀이 커지는 동안에도 백엔드 코드의 일관성과 배포 안정성을 지키는 역할을 했습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="company-2" class="sec company">
+<div class="company-head"><h2 class="company-name">(주)버드뷰 — 화해</h2><p class="company-period">2016.03 – 2019.11</p></div>
+<p class="company-role">백엔드 개발자 · 개발팀</p>
+<p class="company-intro">입사 후 1년은 Android(Java)·iOS(Objective-C)로 '화해' 앱을 개발하며 서비스를 익혔고, 이후 백엔드 언어·프레임워크 전환을 검토해 JSP·Node.js 기반 코드를 Django(with DRF)로 옮기는 작업과 API 개발·운영을 담당했습니다.</p>
+
+<div class="company-body">
+<div class="group">
+<h3>백엔드 아키텍처 · 성능 · 인프라</h3>
+<article class="project">
+<h4>역참조를 위한 Django ORM Model 관계 정리</h4>
+<p class="meta"><span class="period">2018.05 – 2018.06</span><span class="chip">Back-end 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>Django 도입 이전에 직접 작성한 테이블을 기준으로, 모델 관계에 대한 이해가 부족한 상태에서 만들어진 초기 모델들의 역참조 관계를 정리했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>ORM을 활용한 서비스 개발에서 불필요하게 거치던 데이터 추출 단계를 줄였습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>고품질 서비스 제공을 위한 성능 개선 — Django·DRF 버전 업그레이드</h4>
+<p class="meta"><span class="period">2018.04 – 2018.05</span><span class="chip">Back-end 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>서비스 과제를 진행하려면 각 패키지의 최소 요구 버전을 맞춰야 했고, Django 상위 버전이 제공하는 모듈을 사용하기 위해 Django 2.x Final Release에 상응하는 DRF 버전(Test using Django 2.x)으로 업그레이드를 검토·진행했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>사용자 요청에 향상된 Response 제공을 위한 환경 개선</h4>
+
+<div class="project-body">
+<p>2018.01 · Back-end 단독 개발</p>
+<ul>
+<li>로직 또는 DB 로드 지연으로 발생하던 병목을 줄이기 위해 Django Cache에 AWS Memcached를 적용했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>사용자 트래픽 증가 시 기존 대비 30% 정도 여유 있는 성능을 확보했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>주차별 생성 테이블의 Django Dynamic Model 적용</h4>
+
+<div class="project-body">
+<p>2017.10 · Back-end 단독 개발</p>
+<ul>
+<li>데이터팀이 매주 생성일자를 postfix로 붙여 만드는 제품랭킹·어워드 등 테이블을 모델로 활용하기 위해 Django Dynamic Model을 적용해 ORM에서 참조하도록 구성했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>쇼핑 카테고리·제품 대표키워드 API 백엔드 이관 (JSP → Django·DRF)</h4>
+
+<div class="project-body">
+<p>2017.05 · Back-end 단독 개발</p>
+<ul>
+<li>카테고리는 Nested Relationships Serializer로 부모–자식 간 계층을 표현하도록 모듈화했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>Docker Container 기반 자동 배포 검토 및 적용</h4>
+<p class="meta"><span class="period">2017.04 – 2017.06</span><span class="chip">Back-end 단독</span><span class="chip">인프라</span></p>
+<div class="project-body">
+<ul>
+<li>Bash·YAML로 Docker 컨테이너 실행 환경을 검토·적용하고, AWS CloudWatch Alert로 일정 임계치에 도달하면 Auto Scaling이 동작하도록 구성했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>모니터링 솔루션 검토 및 Zabbix 적용</h4>
+<p class="meta"><span class="period">2016.12 – 2017.01</span><span class="chip">Back-end 단독</span><span class="chip">인프라</span></p>
+<div class="project-body">
+<ul>
+<li>유료 모니터링 툴을 제외한 무료 솔루션을 검토해 Zabbix를 선정하고, 화해 백엔드에서 운영 중인 모든 인스턴스에 Agent를 적용했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>자원·네트워크·상태 체크를 하나의 채널에서 확인하는 모니터링 환경을 구축했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>백엔드 프레임워크 전환 검토 — JSP에서 Django·DRF로</h4>
+<p class="meta"><span class="period">2016.11 – 2016.12</span><span class="chip">Back-end</span><span class="chip">프레임워크 비교 검토</span></p>
+<div class="project-body">
+<ul>
+<li>JavaScript 기반 Node.js, Flask, Django를 비교 검토해 Django + DRF 기반으로 이관을 결정했습니다. 개발팀의 호감도가 높고 데이터팀이 주력으로 쓰는 Python 기반이며, 자유도가 높은 Flask보다 학습과 구성이 빠르고 팀 협업이 수월하다는 점을 근거로 삼았습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>이 결정이 이후 화해 백엔드가 Django(DRF) 체계로 넘어가는 기준이 됐습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="group">
+<h3>커머스 · 결제 · 프로모션</h3>
+<article class="project">
+<h4>이벤트 기획전 Client &amp; Admin 개발</h4>
+<p class="meta"><span class="period">2019.02 – 2019.03</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>커머스팀이 기획하는 특가 이벤트 전용 Client·Admin 기능을 Django API와 ORM 모델로 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>수동으로 진행하던 기획전 등록·운영을 자동화해 기획전 노출을 늘리고 쇼핑 활성화를 높였습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>쇼핑 결제 오류 개선 (with Celery)</h4>
+<p class="meta"><span class="period">2018.09 – 2018.10</span><span class="chip">Back-end 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>결제 진행 마지막 단계에서 PG사의 응답 지연이나 에러로 화해 쇼핑 DB의 결제 상태·정보가 PG와 어긋나 정상 결제가 이뤄지지 않던 문제를, PG 결제진행 프로세스를 병렬 처리하도록 Celery를 도입해 해결했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>사용자 주문완료 처리와 PG 연동 처리를 분리해, 결제 프로세스가 갈라지는 현상을 없앴습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 이벤트 컨텐츠 개발</h4>
+<p class="meta"><span class="period">2018.07 – 2018.08</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>컨텐츠 일부에서만 쓰이던 이벤트 기능을 메인 기능으로 확장하면서, 이벤트 목록과 상세 페이지에 필요한 API를 개발했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 회원가입 미션 개발</h4>
+
+<div class="project-body">
+<p>2018.05 · Back-end 개발</p>
+<ul>
+<li>처음 화해를 쓰는 사용자에게 사용 가이드를 미션 형태로 제공하고, 미션을 완료하면 화해 쇼핑에서 쓸 수 있는 포인트를 지급하도록 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>기본 사용법을 익히도록 도왔고, 지급된 포인트 사용으로 쇼핑 활성화에 기여했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 리뷰 포인트 지급 개발</h4>
+
+<div class="project-body">
+<p>2017.11 · Back-end 개발</p>
+<ul>
+<li>리워드로 제공할 수 있는 리뷰 작성 포인트 지급 기능을 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>화해 쇼핑 구매에 사용할 수 있는 포인트로 쇼핑 활성화에 기여했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 쇼핑 Admin 기능 개선</h4>
+<p class="meta"><span class="period">2017.02 – 2017.03</span><span class="chip">Front-end</span><span class="chip">Back-end 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>PHP(CodeIgniter)·HTML·CSS로 상품 이미지 일괄 업로드, 스위트래커 배송정보 API 연동을 통한 자동 배송완료 처리 등 운영에 필요한 편의 기능을 개발했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 쇼핑 도입 (with Firstmall 커머스 솔루션)</h4>
+<p class="meta"><span class="period">2016.06 – 2016.10</span><span class="chip">Front-end</span><span class="chip">API 개발 (커머스 솔루션 도입)</span></p>
+<div class="project-body">
+<ul>
+<li>가비아 Firstmall(SSR 기반 커머스 솔루션)을 도입하고, 화해 앱과 추가 기능 구현을 위해 팀이 익숙한 JavaScript 기반 Node.js(Express)로 REST API를 작성해 커스텀 API를 개발할 수 있도록 구성해 제공했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>사용자가 검색한 관심 제품을 화해 앱 안에서 바로 구매할 수 있게 됐습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+<div class="group">
+<h3>초기 앱 · 플랫폼 개발</h3>
+<article class="project">
+<h4>화해 홈화면 롤링배너 모듈화</h4>
+<p class="meta"><span class="period">2016.10 – 2016.11</span><span class="chip">Android</span><span class="chip">iOS 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>산발적으로 중복된 코드를 갖고 있던 롤링배너를 모듈화해, 특정 Activity에 구애받지 않고 쓸 수 있도록 정리했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 Android 앱 무결성 검증</h4>
+
+<div class="project-body">
+<p>2016.06 · Android · Back-end 단독 개발</p>
+<ul>
+<li>앱 빌드에 사용된 인증서 지문으로 유효성을 검증하는 API를 개발하고, JNI를 통해 앱에 적용해 무결성 검증을 붙였습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 제품 상세 랭킹 정보 제공</h4>
+<p class="meta"><span class="period">2016.05 – 2016.06</span><span class="chip">Android</span><span class="chip">iOS</span><span class="chip">Back-end 단독 개발</span></p>
+<div class="project-body">
+<ul>
+<li>제품 리스트·상세에 랭킹 정보를 표현하는 UI를 개발하고, 랭킹용 Redis 구성과 API를 작성했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>리뷰와 평점을 근거로 한 객관적인 제품 랭킹 정보를 사용자에게 제공했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 제품 검색 UI/UX 개편 (Android)</h4>
+<p class="meta"><span class="period">2016.04 – 2016.06</span><span class="chip">Android</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>검색 단계별 화면마다 Activity를 새로 만드는 대신 Activity 안에서 Fragment Layout으로 화면을 전환하도록 모듈화하고, 최근 검색어·추천 검색어·검색어 자동완성을 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>사용자가 화해에서 제품을 더 쉽게 검색할 수 있도록 개선했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>화해 제품 상세 ‘구매하러 가기’ 버튼 개발</h4>
+
+<div class="project-body">
+<p>2016.03 · Android · iOS · Back-end 단독 개발</p>
+<ul>
+<li>앱 클라이언트 개발 경험이 전무한 상태에서 학습한 내용을 기반으로 앱 개발에 참여했고, 제품 상세 화면에서 구매 페이지로 넘어가는 ‘구매하러 가기’ 버튼을 구현해 제공했습니다.</li>
+</ul>
+</div>
+</article>
+</div>
+</div>
+</section>
+<section id="company-3" class="sec company">
+<div class="company-head"><h2 class="company-name">(주)시지온 — LiveRe</h2><p class="company-period">2010.04 – 2014.04</p></div>
+<p class="company-role">개발책임 · R&amp;D</p>
+<p class="company-intro">SNS 댓글 솔루션 LiveRe를 Ver.5부터 Ver.8까지 프론트엔드와 백엔드에 걸쳐 개발한 개발책임자로서, 고객사 웹에 삽입되는 댓글 모듈·위젯, 계정 통합 로그인(SmartLogin), 금융권 SNS 연동 프로젝트를 맡았습니다.</p>
+
+<div class="company-body">
+<article class="project">
+<h4>LiveRe Ver.8 ActionBar 개발</h4>
+<p class="meta"><span class="period">2014.01 – 2014.04</span><span class="chip">SNS 연동 파트 PL</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>댓글 영역까지 스크롤하지 않아도 브라우저 하단에 떠 있는 Hovering Bar 형태로 LiveRe 모듈을 제공하고, 댓글의 SNS 포스팅·컨텐츠 감정평가·페이지 즐겨찾기 기능을 개발해 사용자의 참여와 액션을 이끌어냈습니다.</li>
+<li>사용 중인 페이지나 즐겨찾기한 페이지에서 다른 사용자의 반응을 실시간 알림으로 제공했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>댓글·ActionBar 모듈의 노출도와 탑재 기능의 사용 빈도를 측정하려고 사용자의 스크롤·클릭 정보를 일별로 누적 수집해 사내 기획 분석 자료로 제공했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.8 개발</h4>
+<p class="meta"><span class="period">2013.08 – 2014.01</span><span class="chip">Front-end</span><span class="chip">Back-end 개발 (개발책임)</span></p>
+<div class="project-body">
+<ul>
+<li>PC·모바일 모두 대응하는 반응형 적용과 댓글 모듈의 새 디자인 요구사항을 수용해야 했는데, 웹접근성 정책(의무 적용) 때문에 기존 모듈을 고치는 데는 한계가 있어 웹표준·웹접근성을 강화한 Front-end를 새로 개발했습니다.</li>
+<li>Ver.8의 기능 개선·확장을 위한 기존 비즈니스 로직 API를 개선하고, ActionBar 개발에 앞서 기획 요구사항에 따른 신규 기능의 비즈니스 로직 API를 개발했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.7 웹접근성 적용</h4>
+<p class="meta"><span class="period">2013.07 – 2013.08</span><span class="chip">Front-end 단독</span><span class="chip">웹 퍼블리싱</span></p>
+<div class="project-body">
+<ul>
+<li>정부의 웹접근성 의무 적용(웹사이트 이용자 규모에 따라 단계적 시행)을 앞두고, 고객사별 준수 권고 사항을 충족시키기 위해 기존 LiveRe Ver.7에 웹접근성을 적용했습니다.</li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.7 Widget &amp; SmartLogin 개발</h4>
+<p class="meta"><span class="period">2012.06 – 2012.10</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>댓글 외에 SNS 공유만을 위한 기능과 페이지 감정평가 기능을 담은 Widget을 개발하고, 고객사 회원계정과 LiveRe 사용자의 SNS 계정 그룹을 통합한 계정 설정 창인 SmartLogin 모듈을 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>고객사 계정과 SNS 계정이 분리돼 계정마다 따로 로그인해야 하던 불편을 없앤 통합 회원 기능으로 사용자 편의성을 높였습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.7 무작위 경품 당첨 댓글 개발</h4>
+<p class="meta"><span class="period">2012.02 – 2012.04</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>한국타이어 앙프랑 에코 이벤트 기간 동안 매일 100명씩, 출시 기념 응원 댓글 작성자 중 무작위로 당첨자를 선정하고 경품도 무작위로 뽑는 즉석 당첨 모듈을 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>50일간 응원 댓글 총 참여량이 약 14만 건 이상으로 성공적인 이벤트 사례로 마무리됐습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>KB국민은행 오픈웹 LiveRe Ver.7 전사 도입</h4>
+<p class="meta"><span class="period">2011.09 – 2011.12</span><span class="chip">SNS 연동 파트 PL</span></p>
+<div class="project-body">
+<ul>
+<li>KB국민은행 고객계정과 SNS 계정을 통합하는 사용자 그룹을 만들고, 오픈웹의 모든 SNS 활용 영역과 댓글 영역을 LiveRe로 대체하도록 개발·적용했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>금융상품마다 의견을 낼 때 KB국민은행 공인인증서 로그인이 필요했던 것과 달리, 사용자 그룹으로 묶인 SNS 계정 인증만으로 의견을 낼 수 있게 해 참여를 활성화했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>KB국민은행 금융서비스 드림톡 LiveRe Ver.7 도입</h4>
+<p class="meta"><span class="period">2011.04 – 2011.07</span><span class="chip">SNS 연동 파트 PL</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>KB국민은행 사용자 계정과 LiveRe의 SNS 계정 그룹을 연동해, 드림톡 적금 상품에서 자신이 목표한 금액을 홍보하고 다른 적금 사용자에게 응원하기·적금 후원 댓글로 적금 활동을 독려해 목표 달성을 유도하는 상품을 개발했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>2014년까지 약 12,000여 개 드림톡 계좌와 누적 적금 총액 약 560억 원이 발생했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.7 개발</h4>
+<p class="meta"><span class="period">2011.01 – 2011.02</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>웹표준에 맞게 Element를 최적화하고, 고객사별 디자인 커스터마이징이 가능한 형태로 Front-end 구조를 단순화한 Default Type을 개발해 제공했습니다. 고객사에 제공할 백엔드 단의 Select API도 개발했습니다.</li>
+<li>댓글 모듈 외에 SNS 포스팅·감정평가용 Widget과, 고객사 회원과 LiveRe 사용자의 SNS 그룹을 통합하는 SmartLogin을 개발해 제공했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>이 시기부터 회사 수입이 급증하기 시작해 손익분기점에 근접했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.6 개발</h4>
+<p class="meta"><span class="period">2010.09 – 2010.10</span><span class="chip">Front-end</span><span class="chip">Back-end 개발</span></p>
+<div class="project-body">
+<ul>
+<li>댓글 반응(공감/반대) 기능과 첨부(사진/동영상) 기능을 개발해 제공하고, 고객사 웹에 본격적으로 적용할 수 있는 기능과 형태로 상품화했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>Ver.6부터 각종 언론사와 기업들의 웹 댓글 영역을 대체해 나가기 시작했습니다.</span></li>
+</ul>
+</div>
+</article>
+<article class="project">
+<h4>LiveRe Ver.5 Front-end 개발</h4>
+<p class="meta"><span class="period">2010.05 – 2010.06</span><span class="chip">Front-end 단독 개발</span><span class="chip">웹 퍼블리싱</span></p>
+<div class="project-body">
+<ul>
+<li>Flash 기반으로 작성돼 PC에서만 쓸 수 있던 LiveRe Ver.4를 HTML로 전환했습니다. jQuery로 HTML DOM Element 구조를 잡고 제어 코드를 작성하며 CSS 스타일을 적용하는 웹 퍼블리싱을 담당했습니다.</li>
+<li class="result"><span class="arrow" aria-hidden="true">→</span><span>모든 형태의 웹과 디바이스에서 어디서든 사용할 수 있게 되어, 기획·디자인 단계의 목적을 달성했습니다.</span></li>
+</ul>
+</div>
+</article>
+</div>
+</section>
+<section id="education" class="sec">
+<h2><span class="num">05</span>학력</h2>
+<div class="prose edu">
+<ul>
+<li><strong>인덕대학교 컴퓨터소프트웨어과</strong> · 2005.03 – 2010.02</li>
+</ul>
+</div>
+</section>
+
+</div>
+</main>
+
+<footer class="site-footer">
+ <div class="wrap inner">
+ <span>© 2026 강다운 · 경력기술서</span>
+ <a href="mailto:dwkang87@gmail.com">dwkang87@gmail.com</a>
+ </div>
+</footer>
+
+</body>
+</html>

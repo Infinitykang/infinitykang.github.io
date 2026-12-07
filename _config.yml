@@ -18,22 +18,22 @@ baseurl: ""
 # Of course don't forget to change the username and projectname to YOUR username and project
 
 # Name of website
-title: "InfinityKang's Pages"
+title: "강다운 · Back-end Engineer"
 
 # Short description of your site
-description: "Psalm 16:9"
+description: "커머스 백엔드 엔지니어 강다운의 경력기술서 (모노랩스 · 버드뷰 · 시지온)"
 
 # --- Navigation bar options --- #
 
 # List of links in the navigation bar
-navbar-links:
-  About Me: aboutme
+navbar-links: {}
+#  About Me: aboutme
 #   Resources:
 #     - Beautiful Jekyll: "http://deanattali.com/beautiful-jekyll/"
 #     - Learn markdown: "http://www.markdowntutorial.com/"
 #     - GitHub Pages: "https://pages.github.com/"
 #   Author's home: "http://deanattali.com"
-  Tags: tags
+#  Tags: tags
 
 # Image to show in the navigation bar - image must be a square (width = height)
 # Remove this parameter if you don't want an image in the navbar
