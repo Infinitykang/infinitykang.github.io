@@ -1,307 +1,459 @@
-# Beautiful Jekyll
+# 강다운 — Back-end Engineer
 
-[![Donate](https://img.shields.io/badge/Donate-PayPal-green.svg)](https://www.paypal.me/daattali/20)
-[![Gem Version](https://badge.fury.io/rb/beautiful-jekyll-theme.svg)](https://badge.fury.io/rb/beautiful-jekyll-theme)
+> 경력기술서 (모노랩스 · 버드뷰 · 시지온)
 
-> *Copyright 2018 [Dean Attali](https://deanattali.com)*
+dwkang87@gmail.com  ·  [infinitykang.github.io](https://infinitykang.github.io/)
 
-**Beautiful Jekyll** is a ready-to-use template to help you create an awesome website quickly. Perfect for personal sites, blogs, or simple project websites.  [Check out a demo](https://deanattali.com/beautiful-jekyll) of what you'll get after just two minutes.  You can also look at [my personal website](https://deanattali.com) to see it in use, or see examples of websites other people created using this theme [here](#showcased-users-success-stories).
+## 프로필
 
-**If you enjoy this theme, please consider [supporting me](https://www.paypal.me/daattali/20) for developing and maintaining this template.**
+커머스 서비스의 백엔드를 설계하고 운영해 온 백엔드 엔지니어입니다. 2020년부터 2024년까지 모노랩스에서 개인맞춤형 건강기능식품 정기구독 서비스 'IAM'의 커머스 백엔드를 Django·DRF로 구축하며 정기결제·쿠폰·바우처·B2B 복지몰 정산까지 커머스 전 영역을 맡았고, 2023년에는 방문 케어 매칭 서비스 '케어플래닛'의 백엔드를 단독으로 설계하고 개발했습니다. 그 앞에는 2016년 버드뷰에 합류해 '화해' 앱 개발로 서비스를 익힌 뒤 백엔드 체계를 Django·DRF로 이관하는 결정과 20여 개 프로젝트의 API 설계·운영을 맡았고, 2010년 시지온에서 SNS 댓글 솔루션 LiveRe를 Ver.5부터 Ver.8까지 프론트엔드와 백엔드에 걸쳐 개발했습니다. 결제 파이프라인 병렬화, 캐시 도입을 통한 성능 개선, 모니터링·자동 배포 체계 구축처럼 서비스가 안정적으로 버티는 바닥을 만드는 일에 강합니다.
 
-<p align="center">
-  <a href="https://www.paypal.me/daattali">
-    <img src="https://www.paypalobjects.com/en_US/i/btn/btn_donate_LG.gif" />
-  </a>
-</p>
+### 주요 성과
 
-### Table of contents
+- **IAM 정기구독 커머스 백엔드** — 2020.11부터 2024.07까지 커머스 백엔드(vitamin_store)에 1,500여 개 커밋, 정기결제·쿠폰·바우처·B2B 정산을 Django·DRF로 구축·운영
+- **케어플래닛 백엔드 단독 구축** — 2023.04–2023.07 3개월 반 동안 첫 커밋부터 175개 커밋·PR 43건으로 방문 케어 매칭 서비스 백엔드 신규 개발
+- **모노랩스 백엔드 코드 리뷰** — 재직 중 백엔드 PR 1,200건 중 1,062건 리뷰, 2023년에는 515건 중 509건
+- **화해 서비스 성능 개선** — AWS Memcached 캐시 적용으로 트래픽 증가 시 기존 대비 30% 여유 확보
+- **화해 쇼핑 결제 오류 개선** — Celery 병렬 처리로 PG 응답 지연에 따른 결제 상태 불일치 해소
+- **KB국민은행 드림톡** — SNS 계정 연동 적금 상품으로 2014년까지 약 12,000여 개 계좌, 누적 적금 약 560억 원
+- **한국타이어 응원 댓글 이벤트** — 50일간 약 14만 건 참여한 즉석 당첨 모듈
 
-- [Prerequisites](#prerequisites)
-- [Build your website in 3 steps](#build-your-website-in-3-steps)
-- [Add your own content](#add-your-own-content)
-- [Last important thing: YAML front matter ("parameters" for a page)](#last-important-thing-yaml-front-matter-parameters-for-a-page)
-- [Features](#features)
-- [Creating a User Page vs a Project Page](#creating-a-user-page-vs-a-project-page)
-- [Showcased users (success stories!)](#showcased-users-success-stories)
-- [Advanced: local development](#advanced-local-development-using-docker)
-- [FAQ and support](#faq-and-support)
-- [Credits and contributions](#credits)
+## 기술 스택
 
-## Prerequisites
+- **Back-end** — Python, Django, Django REST Framework, Celery, Django-Q, Starlette, Node.js(Express), Java(JSP)
+- **Data · Cache** — MySQL, Redis, Memcached
+- **Infra · DevOps** — AWS(EC2, ECS, S3, CloudWatch, Kinesis Firehose), Docker, RabbitMQ, Nginx, Tomcat, Apache, Linux, Zabbix, Sentry, GitHub Actions
+- **External** — 아임포트(포트원), 나이스페이, 카카오페이, 네이버페이, 토스페이먼츠, 클레이풀, 이지웰, 카카오 알림톡(BizM), Firebase FCM
+- **Front-end** — JavaScript, jQuery, HTML, CSS
+- **Mobile** — Android(Java, JNI), iOS(Objective-C)
+- **Collaboration** — Git(GitHub), Jira, Trello, Slack, Agile
 
-- You need to have a GitHub account. If you don't have one, [sign up here](https://github.com/join) - it takes one minute. This is where your website will live - if you sign up with username `johnsmith` then your website will be `https://johnsmith.github.io`.
-- It would be helpful to understand what Markdown is and how to write it. Markdown is just a way to take a piece of text and format it to look a little nicer.  For example, this whole instruction set that you're reading is written in markdown - it's just text with some words being bold/larger/italicized/etc. I recommend taking 5 minutes to learn markdown [with this amazingly easy yet useful tutorial](https://markdowntutorial.com/).
+## 경력
 
-## Build your website in 3 steps
+| 기간 | 회사 | 역할 |
+| --- | --- | --- |
+| 2020.01 – 2024.07 | (주)모노랩스 (monolabs) | 백엔드 개발자 · 개발팀 |
+| 2016.03 – 2019.11 | (주)버드뷰 — 화해 | 백엔드 개발자 · 개발팀 |
+| 2010.04 – 2014.04 | (주)시지온 — LiveRe | 개발책임 · R&D |
 
-Getting started is *literally* as easy as 1-2-3 :smile:
-Scroll down to see the steps involved, but here is a 40-second video just as a reference as you work through the steps.
+## (주)모노랩스 (monolabs) (2020.01 – 2024.07)
 
-![Installation steps](img/install-steps.gif)
+*백엔드 개발자 · 개발팀*
 
-### 1. Fork this repository
+개인맞춤형 건강기능식품 정기구독 서비스 'IAM'의 커머스 백엔드를 맡았습니다. 2020년 상반기에는 초기 백엔드의 제품·자재·재고 모델과 어드민을 만들었고, 그해 11월부터 커머스 백엔드를 vitamin_store로 새로 구축해 2024년 7월까지 정기결제·쿠폰·바우처·주문·물류·B2B 복지몰 정산의 백엔드를 개발하고 운영했습니다. 2023년 4월부터 7월까지는 방문 케어 매칭 서비스 '케어플래닛'의 백엔드를 혼자 설계하고 개발했습니다.
 
-(Assuming you are on this page and logged into GitHub) Fork this repository by clicking the *Fork* button on the top right corner. Forking means that you now copied this whole project and all the files into your account.
+### IAM — 정기구독 커머스
 
-### 2. Rename the repository to `<yourusername>.github.io`
+#### 매출·섭취 데이터 파이프라인
 
-This will create a GitHub User page ready with the **Beautiful Jekyll** template that will be available at `https://<yourusername>.github.io` within a couple minutes.  To do this, click on *Settings* at the top (the cog icon) and there you'll have an option to rename.
+2024.04 – 2024.05 · Back-end
 
-### 3. Customize your website settings
+- 주문 데이터를 Kinesis Firehose로 보내는 모듈을 만들어 매출 데이터를 청크로 나눠 전송하고, 기업 부담금 항목을 함께 실었습니다. SDK가 요구하는 base64 인코딩을 걷어내 데이터가 그대로 적재되도록 고쳤습니다.
+- 섭취 확인 데이터도 같은 방식으로 보내되, Firehose 클라이언트를 호출마다 만들지 않도록 생성 위치를 정리했습니다.
 
-Edit the `_config.yml` file to change all the settings to reflect your site. To edit the file, click on it and then click on the pencil icon (watch the video tutorial above if you're confused).  The settings in the file are fairly self-explanatory and I added comments inside the file to help you further. Any line that begins with a pound sign (`#`) is a comment, and the rest of the lines are actual settings.
+#### 선결제 바우처(상품권) 시스템
 
-Another way to edit the config file (or any other file) is to use [prose.io](https://prose.io/), which is just a simple interface to allow you to more intuitively edit files or add new files to your project.
+2023.10 – 2024.07 · Back-end · 73개 커밋
 
-After you save your changes to the config file (by clicking on *Commit changes* as the video tutorial shows), your website should be ready in a minute or two at `https://<yourusername>.github.io`. Every time you make a change to any file, your website will get rebuilt and should be updated in about a minute or so.
+- 여러 회차를 미리 결제하는 선결제 바우처를 모델부터 새로 설계했습니다. 바우처 사용자(잔액 누계)와 결제 이력(차감·복원) 모델을 두고, 회차별 차감액과 남은 잔액을 함께 관리했습니다.
+- 최초 생성, 상품 구성 변경, 부분 환불, 추가 결제를 각각 처리하고, 어드민에서 주문을 취소하면 차감된 잔액을 역순으로 복원하도록 만들었습니다. 생산이 완료된 주문은 취소할 수 없도록 막았습니다.
+- 바우처 쿠폰으로 0원이 된 주문을 취소할 때는 실제 결제 이력을 기준으로 금액을 계산하도록 정합성을 맞췄습니다.
+- → 정기구독과 따로 운용되던 선결제 상품을 같은 주문·결제 흐름 안으로 들여왔습니다.
 
-You can now visit your shiny new website, which will be seeded with several sample blog posts and a couple other pages. Your website is at `https://<yourusername>.github.io` (replace `<yourusername>` with your user name). Do not add `www` to the URL - it will not work!
+#### 섭취 알림톡 기반 리텐션
 
-**Note:** The video above goes through the setup for a user with username `daattalitest`. I only edited one setting in the `_config.yml` file in the video, but **you should actually go through the rest of the settings as well. Don't be lazy, go through all the settings :)**
+2022.10 – 2023.03 · Back-end · 84개 커밋
 
-## Add your own content
+- 카카오 알림톡으로 하루 두 번(식후·자기 전) 섭취를 알리고 '꿀꺽' 버튼으로 섭취를 기록하는 흐름을, 발송 예약과 발송 이력까지 남기는 구조로 다시 만들었습니다.
+- 정기구독 주문에서 섭취 알림 세트를 만들고, BizM 예약발송 등록·취소·발송 확인 스케줄러를 붙였습니다. 대상 건이 많아 bulk_create·bulk_update로 처리하고 발송 상태를 로그로 남겼습니다.
+- 전날 알림으로 미리 섭취한 경우 당일 예약을 취소하고, 연속 섭취일수를 식후·자기 전으로 나눠 계산하도록 모델을 분리했습니다. 수신거부·설정 변경 챗봇 스킬도 이 구조에 맞춰 붙였습니다.
+- 기업 고객에게 보내는 섭취 리포트를 엑셀로 만들어 메일로 보내는 배치를 만들었습니다.
+- → 2022년 12월 한 달에 60개 커밋을 이 작업에 넣었습니다.
 
-To add pages to your site, you can either write a markdown file (`.md`) or you can write an HTML file directly.  It is much easier to write markdown than HTML, so I suggest you do that (use the [tutorial I mentioned above](https://markdowntutorial.com/) if you need to learn markdown). You can look at some files on this site to get an idea of how to write markdown. To look at existing files, click on any file that ends in `.md`, for example [`aboutme.md`](./aboutme.md). On the next page you can see some nicely formatted text (there is a word in bold, a link, bullet points), and if you click on the pencil icon to edit the file, you will see the markdown that generated the pretty text. Very easy!
+#### B2B 복지몰(이지웰) 연동
 
-In contrast, look at [`index.html`](./index.html). That's how your write HTML - not as pretty. So stick with markdown if you don't know HTML.
+2022.07 – 2022.09 · Back-end · 71개 커밋
 
-Any file that you add inside the [`_posts`](./_posts) directory will be treated as a blog entry.  You can look at the existing files there to get an idea of how to write blog posts.  After you successfully add your own post, you can delete the existing files inside [`_posts`](./_posts) to remove the sample posts, as those are just demo posts to help you learn.
+- 이지웰 복지몰의 대칭키 암호화 요청을 처리하는 모듈을 만들고, 복호화한 회원 정보를 카카오 로그인 계정과 연결해 비즈니스 회원으로 등록했습니다.
+- 재직자 확인, 포인트 잔액 조회, 포인트 선사용, 배송완료 통보를 커맨드 코드로 나눠 API 클라이언트를 만들고, 포인트 100% 결제는 배포용 쿠폰 대신 커스텀 할인으로 처리하도록 바꿨습니다.
+- 정기구독 배치에서 재직자 여부를 확인해 퇴직·베네핏 종료 회원은 결제일을 미루도록 했고, 실패한 처리를 되돌리는 롤백 태스크(Django-Q)를 붙였습니다.
+- → 복지몰 주문이 일반 정기구독과 같은 재고·배송 흐름을 타도록 연결했습니다.
 
-As mentioned previously, you can use [prose.io](https://prose.io/) to add or edit files instead of doing it directly on GitHub, it can be a little easier that way.
+#### 로그인·회원·약관
 
-## Last important thing: YAML front matter ("parameters" for a page)
+2022.04 – 2024.07 · Back-end
 
-In order to have your new pages use this template and not just be plain pages, you need to add [YAML front matter](https://jekyllrb.com/docs/front-matter/) to the top of each page. This is where you'll give each page some parameters that I made available, such as a title and subtitle. I'll go into more detail about what parameters are available later. If you don't want to use any parameters on your new page (this also means having no title), then use the empty YAML front matter:
+- 카카오·애플·구글 로그인을 하나의 인증 모듈로 묶어 id_token을 검증하도록 만들고, 공개키를 캐싱했습니다. 애플 공개키 교체 주기가 짧아 캐시 주기를 7일에서 1일로 줄였습니다.
+- 회원 PK를 휴대폰 번호에서 UUID로 바꾸고, 소셜 계정이 달라도 같은 휴대폰 인증을 거치면 한 회원으로 묶이도록 했습니다.
+- 이용약관과 약관 동의 이력 모델을 만들고, 앱 로그인 응답에 약관 목록과 동의 여부를 함께 내려주도록 했습니다. 회원 탈퇴 API에는 사유를 받고 구독을 비활성화하도록 했습니다.
+- → 인증 방식이 늘어나는 동안에도 회원을 식별하는 기준이 흔들리지 않도록 정리했습니다.
 
-```
----
----
-```
+#### 휴면 고객 분리 보관
 
-If you want to use any parameters, write them between the two lines. For example, you can have this at the top of a page:
+2022.01 – 2022.08 · Back-end
 
-```
----
-title: Contact me
-subtitle: Here you'll find all the ways to get in touch with me
----
-```
+- 장기 미이용 고객을 별도 스키마로 옮기는 dormant 앱을 만들고, DB 라우터로 원본 데이터와 분리했습니다. 이관 대상 산정, 이관, 복원, 복원 취소를 커맨드와 모듈로 나눠 처리했습니다.
+- 로그인할 때 휴면 대상 여부를 확인해 자동으로 복원하고, 휴면 예정·이관 안내 알림톡을 붙였습니다.
+- → 개인정보 보관 정책에 맞춰 운영 DB와 휴면 데이터를 물리적으로 분리했습니다.
 
-You can look at the top of [`aboutme.md`](./aboutme.md) or [`index.html`](./index.html) as more examples.
+#### 운영 안정화와 코드 품질
 
-**Important takeaway: ALWAYS add the YAML front matter, which is two lines with three dashes, to EVERY page. If you have any parameters, they go between the two lines.**    
-If you don't include YAML then your file will not use the template.
+2021.07 – 2024.07 · Back-end
 
-## Features
+- 뷰 공통 예외 데코레이터를 만들어 에러 응답 형식을 통일하고, 클레이풀 등 외부 API가 5XX를 돌려주면 슬랙으로 알림을 받도록 했습니다. 정기구독 배치의 예외 지점에는 Sentry capture_exception()을 붙였습니다.
+- 테스트 팩토리와 테스트 코드를 붙여 구독·멤버십·쿠폰·바우처 로직을 검증했습니다.
+- 2023년부터는 주문·고객·결제·쿠폰을 도메인 패키지로 나눠 모듈화했습니다.
+- → 정기결제 배치와 배포, 장애 추적이 사람 손을 덜 타도록 정리했습니다.
 
-### Mobile-first
-**Beautiful Jekyll** is designed to look great on both large-screen and small-screen (mobile) devices. Load up your site on your phone or your gigantic iMac, and the site will work well on both, though it will look slightly different.
+#### 주문·물류와 MES 연동
 
-### Customizable
+2021.05 – 2023.11 · Back-end
 
-Many personalization settings in `_config.yml`, such as setting your name and site's description, changing the background colour/image, setting your avatar to add a little image in the navigation bar, customizing the links in the menus, customizing what social media links to show in the footer, etc.
+- 중국 판매분과 글로벌 주문을 엑셀(XLSX)로 일괄 등록하는 기능을 만들고, 이후 벌크 등록을 리뉴얼했습니다. 주문 상태 이력, 주문 미루기, 배송지 변경을 외부 커머스(MES) 주문에도 맞춰 처리했습니다.
+- 어드민에서 주문 배송지를 바꾸면 구독 배송지도 함께 갱신되도록 했고, 배송 상태 칼럼의 자료형과 값 매핑 오류를 정리했습니다.
+- MES 주문 상태를 모니터링하는 슬랙 알림을 붙여 운영에서 이상을 바로 볼 수 있게 했습니다.
+- → 자체 채널과 외부 채널(MES) 주문이 같은 상태 모델로 관리되도록 맞췄습니다.
 
-### Allowing users to leave comments
+#### 멤버십·B2B 회원과 기업 정산
 
-If you want to enable comments on your site, Beautiful Jekyll supports either the [Disqus](https://disqus.com/) comments plugin, [Facebook](https://developers.facebook.com/docs/plugins/comments) comments, [Staticman](https://staticman.net) or [just-comments](https://just-comments.com). If any of these are set in the configuration file, then all blog posts will have comments turned on by default. To turn off comments on a particular blog post, add `comments: false` to the YAML front matter. If you want to add comments on the bottom of a non-blog page, add `comments: true` to the YAML front matter.
+2021.02 – 2024.07 · Back-end
 
-#### Disqus comments
+- 일반·비즈니스 회원, 임직원·가족 할인, 브랜드별 할인 맵을 모델로 나누고 주문 생성 시 적용 조건을 정리했습니다. 비즈니스 회원 여부는 휴대폰 번호 형식과 무관하게 phonenumbers로 판정했습니다.
+- 기업 부담금과 사용자 부담금을 나눠 계산하고, 그 값을 매출 데이터에 함께 실어 보냈습니다. 멤버십 등급별로 조합 상품 캐시 키를 달리해 다른 등급의 가격이 섞이지 않도록 했습니다.
+- 2024년에는 멤버십 활성화·비활성화 처리 방식과 관리자 화면을 함께 개편했습니다.
+- → 회원 유형과 할인 종류가 늘어도 혜택 계산이 한곳에서 결정되도록 했습니다.
 
-To use Disqus, simply sign up to [Disqus](https://disqus.com/) and add your Disqus shortname to the `disqus` parameter in the `_config.yml` file.
+#### 결제 실패와 콜백 처리 정합성
 
-#### Facebook comments
+2021.01 – 2024.06 · Back-end · 결제 안정화
 
-To use Facebook comments, create a Facebook app using [Facebook developers](https://developers.facebook.com/docs/apps/register), and add the Facebook App ID to the `fb_comment_id` parameter in `_config.yml`.
+- 결제 실패 건은 결제일을 하루 미루어 재시도하고, 실패 알림톡에 실패 사유와 재결제 예정을 함께 담아 보내도록 했습니다.
+- 100% 할인으로 결제금액이 0원인 주문은 결제수단 확인 단계를 건너뛰도록 체크아웃과 결제 직전 재확인 로직 양쪽에 분기를 넣었습니다.
+- 결제 콜백에서 주문 조회·취소·상태 반영을 하나의 트랜잭션으로 묶고, 주문 데이터를 외부(Kinesis Firehose)로 보낼 때 실패를 로깅하도록 했습니다. PG가 4XX를 돌려줄 때 응답 데이터와 상태 코드가 뒤바뀌던 오류도 수정했습니다.
+- → 결제 상태와 주문 상태가 어긋나는 경우를 줄이는 방향으로 콜백 구조를 정리했습니다.
 
-#### Staticman comments
+#### 결제수단 다변화와 빌링키 관리
 
-To use Staticman, you first need to invite `staticmanlab` as a collaborator to your repository (by going to your repository **Settings** page, navigate to the **Collaborators** tab, and add the username `staticmanlab`), and then accept the invitation by going to `https://staticman3.herokuapp.com/v3/connect/github/<username>/<repo-name>`. Lastly, fill in your `repository` and `branch` in the Staticman section of `_config.yml`.
+2020.12 – 2024.07 · Back-end · 결제 연동
 
-#### Just-Comments comments
+- 나이스페이 직접 연동(2020.12)에서 시작해 아임포트(현 포트원) 기반 정기결제에 카카오페이·네이버페이·토스페이먼츠를 차례로 붙였습니다.
+- 결제수단 등록·조회·삭제 API를 만들고, PG 응답의 pg_provider 값에 따라 빌링키를 등록할 billing_method를 매핑하는 분기를 정리했습니다. 네이버페이 결제수단을 다시 등록할 때는 기존 포트원 빌링키를 지우고 새로 등록하도록 했습니다.
+- 결제 취소는 결제가 완료된 주문만 대상으로 하고, 부분 취소일 때는 PG에 취소 금액을 반드시 넘기도록 정리했습니다.
+- → 결제수단이 4종으로 늘어난 뒤에도 승인·취소·재등록이 같은 코드 경로에서 처리되도록 유지했습니다.
 
-To use Just-comments you first need to have an account. After you just need to copy the API key to the just-comments property in `_config.yml` file.
+#### 쿠폰과 프로모션
 
-### Adding Google Analytics to track page views
+2020.12 – 2024.07 · Back-end
 
-Beautiful Jekyll lets you easily add Google Analytics to all your pages. This will let you track all sorts of information about visits to your website, such as how many times each page is viewed and where (geographically) your users come from.  To add Google Analytics, simply sign up to [Google Analytics](https://www.google.com/analytics/) to obtain your Google Tracking ID, and add this tracking ID to the `google_analytics` parameter in `_config.yml`.
+- 배포용 쿠폰에 지속형·일회형·기간형 타입을 두고, 사용 가능 여부를 판정하는 로직에 클레이풀 쿠폰의 활성화 여부와 기간 조건을 넣었습니다. 쿠폰 코드 발급·사용 이력을 히스토리 모델로 남겼습니다.
+- 쿠폰 QR 이미지를 S3에 올려 배포할 수 있게 했고, 정기구독 주문에는 지속가능형(정기배송) 쿠폰만 적용되도록 조건을 분리했습니다.
+- 프로모션 할인과 기업용 커스텀 할인을 나눠 합산 규칙을 정리하고, VIP 쿠폰은 1회 구매로 고정했습니다.
+- → 쿠폰 종류가 늘어나는 동안에도 주문 금액이 하나의 규칙을 따르도록 했습니다.
 
-### Sharing blog posts on social media
+#### 장바구니와 체크아웃
 
-By default, all blog posts will have buttons at the bottom of the post to allow people to share the current page on Twitter/Facebook/LinkedIn.  You can choose to enable/disable specific social media websites in the `_config.yml` file. You can also turn off the social media buttons on specific blog posts using `social-share: false` in the YAML front matter.
+2020.11 – 2021.05 · Back-end
 
-### RSS feed
+- 제품코드(pu_cd) 기준으로 장바구니에 담고 빼는 API와 검증 로직을 만들고, 담을 수 있는 아이템을 12개로 제한했습니다. 장바구니는 캐시에 두고 쿠폰·할인·배송비를 계산하는 모듈로 금액 계산을 한곳에 모았습니다.
+- 100% 쿠폰으로 끝나는 현장 결제를 위해 결제수단을 필수 항목에서 빼고, 주문 메타에 온라인·오프라인 구분과 매장 코드를 남겼습니다.
+- 매장 정보 API와 매니저 로그인을 추가해 키오스크(매장) 화면이 웹과 같은 체크아웃을 쓰도록 했습니다.
+- → 웹과 매장 주문이 같은 장바구니·금액 계산을 타게 되었습니다.
 
-Beautiful Jekyll automatically generates a simple RSS feed of your blog posts, to allow others to subscribe to your posts.  If you want to add a link to your RSS feed in the footer of every page, find the `rss: false` line in `_config.yml` and change it to `rss: true`.
+#### 정기구독 커머스 백엔드 구축 — vitamin_backend에서 vitamin_store로
 
-### Page types
+2020.11 – 2021.01 · Back-end · 설계 · 개발
 
-- **post** - To write a blog post, add a markdown or HTML file in the `_posts` folder. As long as you give it YAML front matter (the two lines of three dashes), it will automatically be rendered like a blog post. Look at the existing blog post files to see examples of how to use YAML parameters in blog posts.
-- **page** - Any page outside the `_posts` folder that uses YAML front matter will have a very similar style to blog posts.
-- **minimal** - If you want to create a page with minimal styling (ie. without the bulky navigation bar and footer), assign `layout: minimal` to the YAML front matter.
-- If you want to completely bypass the template engine and just write your own HTML page, simply omit the YAML front matter. Only do this if you know how to write HTML!
+- 2020년 11월 27일 "체크아웃 시 기본통화 적용" 커밋으로 시작해, 기존 vitamin_backend의 제품·자재·재고 중심 구조에서 커머스 기능을 떼어내 정기구독 결제·주문·쿠폰을 담는 백엔드를 새로 세웠습니다.
+- 매일 결제 대상(다음 결제 예정일)을 조회하는 구독 배치 커맨드와 crontab을 만들고, 결제가 실패하면 결제일을 하루 미루어 다시 시도하도록 했습니다. 같은 달에 이미 결제된 이력이 있으면 중복 결제를 막았습니다.
+- 구독 상태와 결제 동작(결제·취소)을 히스토리 모델로 남기고, 결제 성공·실패 알림톡을 붙였습니다. 결제금액이 0원인 주문(100% 쿠폰)은 결제수단 없이 통과하도록 분기했습니다.
+- → 2021년 1월 한 달에 81개 커밋을 넣으며 정기구독 결제·재결제·알림의 기본 흐름을 완성했습니다.
 
-### YAML front matter parameters
+#### 어드민·백오피스
 
-These are the main parameters you can place inside a page's YAML front matter that **Beautiful Jekyll** supports.
+2020.06 – 2024.07 · Back-end
 
-Parameter   | Description
------------ | -----------
-title       | Page or blog post title
-subtitle    | Short description of page or blog post that goes under the title
-tags        | List of tags to categorize the post. Separate the tags with commas and place them inside square brackets. Example: `[personal, self help, finance]`
-bigimg      | Include a large full-width image at the top of the page.  You can either give the path to a single image, or provide a list of images to cycle through (see [my personal website](https://deanattali.com/) as an example).
-comments    | If you want do add comments to a specific page, use `comments: true`. Comments are automatically enabled on blog posts; to turn comments off for a specific post, use `comments: false`. Comments only work if you enable at least one provider(diqus, staticman, just-comments) in `_config.yml` file.
-show-avatar | If you have an avatar configured in the `_config.yml` but you want to turn it off on a specific page, use `show-avatar: false`. If you want to turn it off by default, locate the line `show-avatar: true` in the file `_config.yml` and change the `true` to `false`; then you can selectively turn it on in specific pages using `show-avatar: true`.
-image       | If you want to add a personalized image to your blog post that will show up next to the post's excerpt and on the post itself, use `image: /path/to/img`.
-share-img   | If you want to specify an image to use when sharing the page on Facebook or Twitter, then provide the image's full URL here.
-social-share | If you don't want to show buttons to share a blog post on social media, use `social-share: false` (this feature is turned on by default).
-use-site-title | If you want to use the site title rather than page title as HTML document title (ie. browser tab title), use `use-site-title: true`. When set, the document title will take the format `Site Title - Site Description` (eg. `My website - A virtual proof that name is awesome!`). By default, it will use `Page Title` if it exists, or `Site Title` otherwise.
-layout      | What type of page this is (default is `post` for blog posts and `page` for other pages. You can use `minimal` if you don't want a header and footer)
-js          | List of local JavaScript files to include in the page (eg. `/js/mypage.js`)
-ext-js      | List of external JavaScript files to include in the page (eg. `//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.8.2/underscore-min.js`). External JavaScript files that support [Subresource Integrity (SRI)](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) can be specified using the `href` and `sri` parameters eg.<br/>`href: "//code.jquery.com/jquery-3.1.1.min.js"`<br/>`sri: "sha256-hVVnYaiADRTO2PzUGmuLJr8BLUSjGIZsDYGmIJLv2b8="`
-css         | List of local CSS files to include in the page
-ext-css      | List of external CSS files to include in the page. External CSS files using SRI (see `ext-js` parameter) are also supported.
-googlefonts | List of Google fonts to include in the page (eg. `["Monoton", "Lobster"]`)
-gh-repo   | If you want to show GitHub buttons at the top of a post, this sets the GitHub repo name (eg. `daattali/beautiful-jekyll`). You must also use the `gh-badge` parameter to specify what buttons to show.
-gh-badge  | Select which GitHub buttons to display, available options are: [star, watch, fork, follow]. You must also use the `gh-repo` parameter to specify the GitHub repo.
+- 2020년 초기 백엔드에서 Django Admin을 오버라이딩해 주문·매출·재고 대시보드를 만들고, 제품·자재·재고를 중첩 인라인으로 관리하도록 구성했습니다.
+- 2021년에는 약국용 어드민을 새로 만들었습니다. 주문 목록·상세, 정산 권한, 일별·월별 매출 집계를 API로 제공했습니다.
+- 이어 키오스크(매장) 어드민, 배포용 쿠폰 어드민, 바우처 사용자·결제 내역 어드민을 만들고, 2024년에는 서비스 카테고리·사업회원 필터와 JSON 위젯을 붙였습니다.
+- → 운영 담당자가 코드를 거치지 않고 주문·구독·상품을 다룰 수 있는 범위를 넓혔습니다.
 
-### Advanced features (including how to use a custom URL address for your site)
+### 케어플래닛 — 방문 케어 매칭 (백엔드 단독)
 
-I wrote [a blog post](https://deanattali.com/2015/03/12/beautiful-jekyll-how-to-build-a-site-in-minutes/) describing some more advanced features that I used in my website that are applicable to any Jekyll site.  It describes how I used a custom URL for my site (deanattali.com instead of daattali.github.io), how to add a Google-powered search into your site, and provides a few more details about having an RSS feed.
+2023년 4월 저장소 초기 커밋부터 7월까지 3개월 반 동안, 방문 케어 매칭 서비스의 백엔드를 처음부터 혼자 설계하고 개발했습니다. 서비스 API와 운영 어드민을 같은 코드베이스에서 만들고, 회원·매칭·일정·푸시 도메인을 이 기간에 모두 세웠습니다.
 
-## Creating a User Page vs a Project Page
+#### 푸시 알림
 
-If you're not sure what the difference is, you can probably safely ignore this section.
+2023.06 – 2023.07 · Back-end 단독 · 20개 커밋
 
-If you want to use this theme to host a website that will be available at `https://YOURUSERNAME.github.io`, then you do not need to read this section. That is called a User Page, you can only have one User Page in your GitHub account, and it is what you get by default when forking this project.
+- Firebase Admin을 붙여 기기별 FCM 토큰을 저장하는 모델과 토큰 갱신 API를 만들었습니다. 기기 설정에 따라 토큰이 1,100자까지 들어와 칼럼 길이를 1,500자로 늘렸습니다.
+- 공지·마케팅·승인·매칭대기·방문일정 등 12종의 푸시 타입을 Enum으로 정의하고, 사용자별 알림 목록과 발송 이력 모델을 설계했습니다. 알림 읽음 처리를 위해 발송 시점 키를 함께 저장했습니다.
+- → 매칭·일정 변경이 사용자 알림으로 이어지고, 어떤 알림이 나갔는지 이력으로 남도록 했습니다.
 
-If you want to use this theme to create a website for a particular repository, it will be available at `https://YOURUSERNAME.github.io/REPONAME`, and that is called a [Project Page](https://help.github.com/articles/user-organization-and-project-pages/). You can have a Project Page for each repository you have on GitHub. There are two important things to note when creating a project page:
+#### 방문 케어 매칭과 일정
 
-1. In the configuration file (`_config.yml`), you should set `baseurl` to be `/projectname` instead of `""`.
-2. Project Pages are served from a branch named `gh-pages`, and you should be generating all the website content on that branch. When you fork Beautiful Jekyll, you'll already have a `gh-pages` branch but you should delete it and generate it again from the `master` branch. The reason is that the `gh-pages` branch in its current form does not have the updated code of Beautiful Jekyll, so you need to create that branch from the `master` branch (which is where all my new features and work go into).
+2023.05 – 2023.07 · Back-end 단독 · 32개 커밋
 
-## Showcased users (success stories!)
+- 매칭대기·점유·확정 상태를 두고, 케어 일정 목록과 매칭대기 목록을 상태 기준으로 나눠 조회하도록 API를 만들었습니다.
+- 두 매니저가 같은 일정을 동시에 점유하거나 확정하는 문제를 막기 위해 상태를 확인하고, 어긋나면 ValidationError를 내도록 했습니다. 일정 변경 API는 상태 변경과 방문일 변경을 한 엔드포인트로 합쳤습니다.
+- 케어플랜·서비스 목록, 방문 가능 지역(법정동 코드), 일정 금액 항목을 모델에 넣고, 매니저별 연·월 필터와 서비스 필터를 붙였습니다.
+- → 매칭부터 확정까지 상태가 한 방향으로만 흐르도록 도메인 규칙을 코드로 고정했습니다.
 
-To my huge surprise, Beautiful Jekyll has been used in over 500 websites in its first 6 months alone! Here is a hand-picked selection of some websites that use Beautiful Jekyll.
+#### 어드민과 공통 기반
 
-Want your website featured here? [Contact me](https://deanattali.com/aboutme#contact) to let me know about your website.
+2023.05 – 2023.07 · Back-end 단독
 
-### Project/company websites
+- Starlette Admin을 프로젝트에 맞게 고쳐, 커스텀 Enum 필드가 선택 상태를 유지하고 라벨로 보이도록 필드와 폼 템플릿을 작성했습니다.
+- 관리자·회원·케어플랜·운영 관리, 사용자 일정·서비스 관리, 사용자 프로필 업로드까지 어드민 화면을 구성했습니다.
+- 공통 CRUD 믹스인과 예외 응답 핸들러를 만들어 앱에서 토스트로 띄울 메시지를 내려주도록 했고, S3 업로드 모듈과 이미지 업로드 API를 붙였습니다.
+- → 운영자가 매니저·일정·플랜을 직접 관리할 수 있는 화면을 백엔드와 함께 만들었습니다.
 
-| Website | Description |
-| :------ |:----------- |
-| [repidemicsconsortium.org/](https://www.repidemicsconsortium.org/) | R Epidemics Consortium |
-| [vaccineimpact.org](https://www.vaccineimpact.org/) | Vaccine Impact Modelling Consortium |
-| [derekogle.com/fishR](http://derekogle.com/fishR/) | Using R for Fisheries Analyses |
-| [bigdata.juju.solutions](http://bigdata.juju.solutions) | Creating Big Data solutions Juju Solutions |
-| [joecks.github.io/clipboard-actions](http://joecks.github.io/clipboard-actions/) | Clipboard Actions - an Android app |
-| [deanattali.com/shinyjs](http://deanattali.com/shinyjs/) | shinyjs - an R package |
-| [blabel.github.io](http://blabel.github.io) | Library for canonicalising blank node labels in RDF graphs |
-| [reactionic.github.io](http://reactionic.github.io) | Create iOS and Android apps with React and Ionic |
-| [ja2-stracciatella.github.io](http://ja2-stracciatella.github.io) | Jagged Alliance 2 Stracciatella |
-| [ddocent.com](http://ddocent.com/) | RADSeq Bioinformatics and Beyond |
-| [guitarlessons.org](https://www.guitarlessons.org/) | Free online guitar lessons for all |
-| [terremotocentroitalia.info](https://www.terremotocentroitalia.info/) | Information about the 2016 Italy earthquake |
+#### 백엔드 신규 설계·개발
 
+2023.04 – 2023.07 · Back-end 단독 · 175개 커밋 · PR 43건
 
-### Personal websites
+- 회원(케어매니저)과 케어플랜, 방문일정과 매칭, 푸시, 법정동까지 서비스에 필요한 도메인을 모델과 API로 설계했습니다.
+- Starlette 기반 API 서버에 Starlette Admin을 붙여, 서비스 API와 운영 어드민을 같은 코드베이스에서 운영할 수 있게 구성했습니다.
+- → 회원가입부터 매니저 등록, 매칭, 방문일정 확정, 알림까지 실제로 도는 백엔드를 3개월 반 만에 세웠습니다.
 
-| Website | Who | What |
-| :------ |:--- | :--- |
-| [deanattali.com](https://deanattali.com) | Dean Attali | Creator of Beautiful Jekyll |
-| [ouzor.github.io](http://ouzor.github.io) | Juuso Parkkinen | Data scientist |
-| [derekogle.com](http://derekogle.com/) | Derek Ogle | Professor of Mathematical Sciences and Natural Resources |
-| [melyanna.github.io](http://melyanna.github.io/) | Melyanna | Shows off her nice art |
-| [chauff.github.io](http://chauff.github.io/) | Claudia Hauff | Professor at Delft University of Technology |
-| [kootenpv.github.io](http://kootenpv.github.io/) | Pascal van Kooten | Data analytics |
-| [sjackman.ca](http://sjackman.ca) | Shaun Jackman | PhD candidate in bioinformatics |
-| [anudit.in](http://www.anudit.in/) | Anudit Verma | Engineering student |
-| [sharepointoscar.github.io](http://sharepointoscar.github.io) | Oscar Medina | Independent Hacker |
-| [ocram85.com](https://ocram85.com) | Marco Blessing | A personal blog about PowerShell and automation |
-| [khanna.cc](https://khanna.cc/) | Harry Khanna | Law and software |
+#### 인증과 회원
 
-## Advanced: Local development using Docker
+2023.04 – 2023.06 · Back-end 단독
 
-Beautiful Jekyll is meant to be so simple to use that you can do it all within the browser. However, if you'd like to develop locally on your own machine, that's possible too if you're comfortable with command line. Follow these simple steps set that up with Docker:
+- JWT 생성·검증·갱신을 공통 모듈로 만들고, 여러 API가 같은 방식으로 토큰을 검사하도록 정리했습니다. 갱신 응답 구조와 토큰 만료 예외도 함께 맞췄습니다.
+- 네이버 클라우드 플랫폼 문자 발송으로 휴대폰 본인인증을 붙이고, 인증번호를 Redis에 3분간 캐싱했습니다. 서로 다른 SNS로 로그인해도 인증된 휴대폰 번호를 기준으로 한 회원으로 묶이도록 했습니다.
+- 주민등록번호·계좌번호는 암호화해 저장하고, 회원 PK는 UUID로 두었습니다. 케어매니저의 활동 지역·가능 시간·계좌·은행 정보 모델을 함께 설계했습니다.
+- → 회원가입부터 매니저 등록까지 한 흐름으로 이어지도록 인증·회원 모델을 세웠습니다.
 
-1. Make sure you have [Docker](https://www.docker.com/) installed.
+### 협업 · 품질
 
-2. Clone your repository locally.
+#### 백엔드 코드 리뷰
 
-    ```bash
-    git clone https://github.com/<your_username>/<your_username>.github.io.git
-    ```
+2020.06 – 2024.07 · Back-end · 리뷰
 
-3. Run the following shell commands to build the docker image and start the container for the first time:
+- 재직 중 백엔드 PR 1,200건 중 1,062건에 리뷰어로 지정되어 리뷰했습니다. 2023년에는 515건 중 509건으로 사실상 모든 백엔드 PR을 검토했습니다. 리뷰한 변경량은 약 16만 줄, 파일 4,225건입니다.
+- 팀의 커밋 메시지 규칙(Add:·Fix:·Update:)과 develop → master → release 브랜치 흐름을 기준으로 리뷰하며 그 흐름을 유지했습니다.
+- → 팀이 커지는 동안에도 백엔드 코드의 일관성과 배포 안정성을 지키는 역할을 했습니다.
 
-    ```bash
-    cd <repository_folder>
-    docker build -t beautiful-jekyll "$PWD"
-    docker run -d -p 4000:4000 --name beautiful-jekyll -v "$PWD":/srv/jekyll beautiful-jekyll
-    ```
+## (주)버드뷰 — 화해 (2016.03 – 2019.11)
 
-Note: If you encounter write permission problems with `Gemfile.lock`, try:
+*백엔드 개발자 · 개발팀*
 
-```bash
-touch Gemfile.lock
-chmod a+w Gemfile.lock
-```
+입사 후 1년은 Android(Java)·iOS(Objective-C)로 '화해' 앱을 개발하며 서비스를 익혔고, 이후 백엔드 언어·프레임워크 전환을 검토해 JSP·Node.js 기반 코드를 Django(with DRF)로 옮기는 작업과 API 개발·운영을 담당했습니다.
 
-Now that Docker is set up, you do not need to run the above steps again. You can now view your website at http://localhost:4000/. You can start the container again in the future with:
+### 백엔드 아키텍처 · 성능 · 인프라
 
-```bash
-docker start beautiful-jekyll
-```
+#### 역참조를 위한 Django ORM Model 관계 정리
 
-And you can stop the server with:
+2018.05 – 2018.06 · Back-end 단독 개발
 
-```bash
-docker stop beautiful-jekyll
-```
+- Django 도입 이전에 직접 작성한 테이블을 기준으로, 모델 관계에 대한 이해가 부족한 상태에서 만들어진 초기 모델들의 역참조 관계를 정리했습니다.
+- → ORM을 활용한 서비스 개발에서 불필요하게 거치던 데이터 추출 단계를 줄였습니다.
 
-Whenever you make any changes to `_config.yml`, you must stop and re-start the server for the new config settings to take effect.
+#### 고품질 서비스 제공을 위한 성능 개선 — Django·DRF 버전 업그레이드
 
-Disclaimer: I personally am NOT using local development so I don't know much about running Jekyll locally. If you follow this route, please don't ask me questions because unfortunately I honestly won't be able to help!
+2018.04 – 2018.05 · Back-end 단독 개발
 
-## FAQ and support
+- 서비스 과제를 진행하려면 각 패키지의 최소 요구 버전을 맞춰야 했고, Django 상위 버전이 제공하는 모듈을 사용하기 위해 Django 2.x Final Release에 상응하는 DRF 버전(Test using Django 2.x)으로 업그레이드를 검토·진행했습니다.
 
-If you need any help, I suggest heading over to the [Jekyll support forum](https://talk.jekyllrb.com/).
+#### 사용자 요청에 향상된 Response 제공을 위한 환경 개선
 
-Beautiful Jekyll is actively used by thousands of people with wildly varying degrees of competency, so it's impossible to answer all the questions that may arise. Below are answers to a few very common questions. Most questions that I get asked are not directly related to this theme, and instead are more general questions about Jekyll or web development. Many such questions can be answered by reading the [Jekyll documentation](https://jekyllrb.com/) or with Google.
+2018.01 · Back-end 단독 개발
 
-#### How do I change the number of posts per page OR the colour of the navigation bar OR the image in the navigation bar OR ...?
+- 로직 또는 DB 로드 지연으로 발생하던 병목을 줄이기 위해 Django Cache에 AWS Memcached를 적용했습니다.
+- → 사용자 트래픽 증가 시 기존 대비 30% 정도 여유 있는 성능을 확보했습니다.
 
-Beautiful Jekyll is built to be very customizable, and as such, many questions about "how do I change ..." can be answered by looking at the `_config.yml` file. The configuration file has many adjustable parameters to customize your site.
+#### 주차별 생성 테이블의 Django Dynamic Model 적용
 
-#### How do I add a favicon to my site?
+2017.10 · Back-end 단독 개발
 
-Easy! Just place a valid `favicon.ico` (or another valid favicon image) in the root directory of your project. And then wait! It can take a while to update.
+- 데이터팀이 매주 생성일자를 postfix로 붙여 만드는 제품랭킹·어워드 등 테이블을 모델로 활용하기 위해 Django Dynamic Model을 적용해 ORM에서 참조하도록 구성했습니다.
 
-#### How do I move the blog to another page instead of having it on the home page?
+#### 쇼핑 카테고리·제품 대표키워드 API 백엔드 이관 (JSP → Django·DRF)
 
-The default style of Beautiful Jekyll is to feature the blog feed on the front page. But for many sites that's not the ideal structure, and you may want to have a separate dedicated page for the blog posts. To have the blog hosted on a different URL (for example at `<mysite.com>/blog`), copy the `index.html` file into a folder with the same name as the desired page (for example, to `blog/index.html`), and in the `_config.yml` file you need to add a parameter `paginate_path: "/<page name>/page:num/"` (for example `paginate_path: "/blog/page:num/"`).
+2017.05 · Back-end 단독 개발
 
-#### What size do you recommend using for the `bigimg` photos?
+- 카테고리는 Nested Relationships Serializer로 부모–자식 간 계층을 표현하도록 모듈화했습니다.
 
-Unfortunately, this is a no-answer! There isn't a one-size-fits-all solution to this, because every person will view your site on a different browser with different dimensions. Some browsers will have very wide aspect ratio, some will be narrower, some will be vertical (such as phones), different phones have different screens, etc. The image will always be centered, so the only tip I can give is that you should make sure the important part of the image is in the middle so that it'll always show. Other than that, every browser will show a different clipping of the image.
+#### Docker Container 기반 자동 배포 검토 및 적용
 
-## Credits
+2017.04 – 2017.06 · Back-end 단독 · 인프라
 
-This template was not made entirely from scratch. I would like to give special thanks to:
-- [Barry Clark](https://github.com/barryclark) and his project [Jekyll Now](https://github.com/barryclark/jekyll-now), from whom I've taken several ideas and code snippets, as well as some documenation tips.
-- [Iron Summit Media](https://github.com/IronSummitMedia) and their project [Bootstrap Clean Blog](https://github.com/IronSummitMedia/startbootstrap-clean-blog), from which I've used some design ideas and some of the templating code for posts and pagination.
+- Bash·YAML로 Docker 컨테이너 실행 환경을 검토·적용하고, AWS CloudWatch Alert로 일정 임계치에 도달하면 Auto Scaling이 동작하도록 구성했습니다.
 
-I'd also like to thank [Dr. Jekyll's Themes](https://drjekyllthemes.github.io/), [Jekyll Themes](http://jekyllthemes.org/), and another [Jekyll Themes](http://jekyllrc.github.io/jekyllthemes/) for featuring Beautiful Jekyll in their Jekyll theme directories.
+#### 모니터링 솔루션 검토 및 Zabbix 적용
 
-## Contributions
+2016.12 – 2017.01 · Back-end 단독 · 인프라
 
-If you find anything wrong or would like to contribute in any way, feel free to create a pull request/open an issue/send me a message.  Any comments are welcome!
+- 유료 모니터링 툴을 제외한 무료 솔루션을 검토해 Zabbix를 선정하고, 화해 백엔드에서 운영 중인 모든 인스턴스에 Agent를 적용했습니다.
+- → 자원·네트워크·상태 체크를 하나의 채널에서 확인하는 모니터링 환경을 구축했습니다.
 
-Thank you to [all contributors](https://github.com/daattali/beautiful-jekyll/graphs/contributors). Special thanks to  [@OCram85](https://github.com/OCram85) for contributing multiple times as well as helping with discussions.
+#### 백엔드 프레임워크 전환 검토 — JSP에서 Django·DRF로
 
-If you do fork or clone this project to use as a template for your site, I would appreciate if you keep the link in the footer to this project.  I've noticed that several people who forked this repo removed the attribution and I would prefer to get the recognition if you do use this :)
+2016.11 – 2016.12 · Back-end · 프레임워크 비교 검토
 
-## Known limitations
+- JavaScript 기반 Node.js, Flask, Django를 비교 검토해 Django + DRF 기반으로 이관을 결정했습니다. 개발팀의 호감도가 높고 데이터팀이 주력으로 쓰는 Python 기반이며, 자유도가 높은 Flask보다 학습과 구성이 빠르고 팀 협업이 수월하다는 점을 근거로 삼았습니다.
+- → 이 결정이 이후 화해 백엔드가 Django(DRF) 체계로 넘어가는 기준이 됐습니다.
 
-- If you have a project page and you want a custom 404 page, you must have a custom domain.  See https://help.github.com/articles/custom-404-pages/.  This means that if you have a regular User Page you can use the 404 page from this theme, but if it's a website for a specific repository, the 404 page will not be used.
+### 커머스 · 결제 · 프로모션
+
+#### 이벤트 기획전 Client & Admin 개발
+
+2019.02 – 2019.03 · Back-end 개발
+
+- 커머스팀이 기획하는 특가 이벤트 전용 Client·Admin 기능을 Django API와 ORM 모델로 개발했습니다.
+- → 수동으로 진행하던 기획전 등록·운영을 자동화해 기획전 노출을 늘리고 쇼핑 활성화를 높였습니다.
+
+#### 쇼핑 결제 오류 개선 (with Celery)
+
+2018.09 – 2018.10 · Back-end 단독 개발
+
+- 결제 진행 마지막 단계에서 PG사의 응답 지연이나 에러로 화해 쇼핑 DB의 결제 상태·정보가 PG와 어긋나 정상 결제가 이뤄지지 않던 문제를, PG 결제진행 프로세스를 병렬 처리하도록 Celery를 도입해 해결했습니다.
+- → 사용자 주문완료 처리와 PG 연동 처리를 분리해, 결제 프로세스가 갈라지는 현상을 없앴습니다.
+
+#### 화해 이벤트 컨텐츠 개발
+
+2018.07 – 2018.08 · Back-end 개발
+
+- 컨텐츠 일부에서만 쓰이던 이벤트 기능을 메인 기능으로 확장하면서, 이벤트 목록과 상세 페이지에 필요한 API를 개발했습니다.
+
+#### 화해 회원가입 미션 개발
+
+2018.05 · Back-end 개발
+
+- 처음 화해를 쓰는 사용자에게 사용 가이드를 미션 형태로 제공하고, 미션을 완료하면 화해 쇼핑에서 쓸 수 있는 포인트를 지급하도록 개발했습니다.
+- → 기본 사용법을 익히도록 도왔고, 지급된 포인트 사용으로 쇼핑 활성화에 기여했습니다.
+
+#### 화해 리뷰 포인트 지급 개발
+
+2017.11 · Back-end 개발
+
+- 리워드로 제공할 수 있는 리뷰 작성 포인트 지급 기능을 개발했습니다.
+- → 화해 쇼핑 구매에 사용할 수 있는 포인트로 쇼핑 활성화에 기여했습니다.
+
+#### 화해 쇼핑 Admin 기능 개선
+
+2017.02 – 2017.03 · Front-end · Back-end 단독 개발
+
+- PHP(CodeIgniter)·HTML·CSS로 상품 이미지 일괄 업로드, 스위트래커 배송정보 API 연동을 통한 자동 배송완료 처리 등 운영에 필요한 편의 기능을 개발했습니다.
+
+#### 화해 쇼핑 도입 (with Firstmall 커머스 솔루션)
+
+2016.06 – 2016.10 · Front-end · API 개발 (커머스 솔루션 도입)
+
+- 가비아 Firstmall(SSR 기반 커머스 솔루션)을 도입하고, 화해 앱과 추가 기능 구현을 위해 팀이 익숙한 JavaScript 기반 Node.js(Express)로 REST API를 작성해 커스텀 API를 개발할 수 있도록 구성해 제공했습니다.
+- → 사용자가 검색한 관심 제품을 화해 앱 안에서 바로 구매할 수 있게 됐습니다.
+
+### 초기 앱 · 플랫폼 개발
+
+#### 화해 홈화면 롤링배너 모듈화
+
+2016.10 – 2016.11 · Android · iOS 단독 개발
+
+- 산발적으로 중복된 코드를 갖고 있던 롤링배너를 모듈화해, 특정 Activity에 구애받지 않고 쓸 수 있도록 정리했습니다.
+
+#### 화해 Android 앱 무결성 검증
+
+2016.06 · Android · Back-end 단독 개발
+
+- 앱 빌드에 사용된 인증서 지문으로 유효성을 검증하는 API를 개발하고, JNI를 통해 앱에 적용해 무결성 검증을 붙였습니다.
+
+#### 화해 제품 상세 랭킹 정보 제공
+
+2016.05 – 2016.06 · Android · iOS · Back-end 단독 개발
+
+- 제품 리스트·상세에 랭킹 정보를 표현하는 UI를 개발하고, 랭킹용 Redis 구성과 API를 작성했습니다.
+- → 리뷰와 평점을 근거로 한 객관적인 제품 랭킹 정보를 사용자에게 제공했습니다.
+
+#### 화해 제품 검색 UI/UX 개편 (Android)
+
+2016.04 – 2016.06 · Android · Back-end 개발
+
+- 검색 단계별 화면마다 Activity를 새로 만드는 대신 Activity 안에서 Fragment Layout으로 화면을 전환하도록 모듈화하고, 최근 검색어·추천 검색어·검색어 자동완성을 개발했습니다.
+- → 사용자가 화해에서 제품을 더 쉽게 검색할 수 있도록 개선했습니다.
+
+#### 화해 제품 상세 ‘구매하러 가기’ 버튼 개발
+
+2016.03 · Android · iOS · Back-end 단독 개발
+
+- 앱 클라이언트 개발 경험이 전무한 상태에서 학습한 내용을 기반으로 앱 개발에 참여했고, 제품 상세 화면에서 구매 페이지로 넘어가는 ‘구매하러 가기’ 버튼을 구현해 제공했습니다.
+
+## (주)시지온 — LiveRe (2010.04 – 2014.04)
+
+*개발책임 · R&D*
+
+SNS 댓글 솔루션 LiveRe를 Ver.5부터 Ver.8까지 프론트엔드와 백엔드에 걸쳐 개발한 개발책임자로서, 고객사 웹에 삽입되는 댓글 모듈·위젯, 계정 통합 로그인(SmartLogin), 금융권 SNS 연동 프로젝트를 맡았습니다.
+
+#### LiveRe Ver.8 ActionBar 개발
+
+2014.01 – 2014.04 · SNS 연동 파트 PL · Front-end · Back-end 개발
+
+- 댓글 영역까지 스크롤하지 않아도 브라우저 하단에 떠 있는 Hovering Bar 형태로 LiveRe 모듈을 제공하고, 댓글의 SNS 포스팅·컨텐츠 감정평가·페이지 즐겨찾기 기능을 개발해 사용자의 참여와 액션을 이끌어냈습니다.
+- 사용 중인 페이지나 즐겨찾기한 페이지에서 다른 사용자의 반응을 실시간 알림으로 제공했습니다.
+- → 댓글·ActionBar 모듈의 노출도와 탑재 기능의 사용 빈도를 측정하려고 사용자의 스크롤·클릭 정보를 일별로 누적 수집해 사내 기획 분석 자료로 제공했습니다.
+
+#### LiveRe Ver.8 개발
+
+2013.08 – 2014.01 · Front-end · Back-end 개발 (개발책임)
+
+- PC·모바일 모두 대응하는 반응형 적용과 댓글 모듈의 새 디자인 요구사항을 수용해야 했는데, 웹접근성 정책(의무 적용) 때문에 기존 모듈을 고치는 데는 한계가 있어 웹표준·웹접근성을 강화한 Front-end를 새로 개발했습니다.
+- Ver.8의 기능 개선·확장을 위한 기존 비즈니스 로직 API를 개선하고, ActionBar 개발에 앞서 기획 요구사항에 따른 신규 기능의 비즈니스 로직 API를 개발했습니다.
+
+#### LiveRe Ver.7 웹접근성 적용
+
+2013.07 – 2013.08 · Front-end 단독 · 웹 퍼블리싱
+
+- 정부의 웹접근성 의무 적용(웹사이트 이용자 규모에 따라 단계적 시행)을 앞두고, 고객사별 준수 권고 사항을 충족시키기 위해 기존 LiveRe Ver.7에 웹접근성을 적용했습니다.
+
+#### LiveRe Ver.7 Widget & SmartLogin 개발
+
+2012.06 – 2012.10 · Front-end · Back-end 개발
+
+- 댓글 외에 SNS 공유만을 위한 기능과 페이지 감정평가 기능을 담은 Widget을 개발하고, 고객사 회원계정과 LiveRe 사용자의 SNS 계정 그룹을 통합한 계정 설정 창인 SmartLogin 모듈을 개발했습니다.
+- → 고객사 계정과 SNS 계정이 분리돼 계정마다 따로 로그인해야 하던 불편을 없앤 통합 회원 기능으로 사용자 편의성을 높였습니다.
+
+#### LiveRe Ver.7 무작위 경품 당첨 댓글 개발
+
+2012.02 – 2012.04 · Front-end · Back-end 개발
+
+- 한국타이어 앙프랑 에코 이벤트 기간 동안 매일 100명씩, 출시 기념 응원 댓글 작성자 중 무작위로 당첨자를 선정하고 경품도 무작위로 뽑는 즉석 당첨 모듈을 개발했습니다.
+- → 50일간 응원 댓글 총 참여량이 약 14만 건 이상으로 성공적인 이벤트 사례로 마무리됐습니다.
+
+#### KB국민은행 오픈웹 LiveRe Ver.7 전사 도입
+
+2011.09 – 2011.12 · SNS 연동 파트 PL
+
+- KB국민은행 고객계정과 SNS 계정을 통합하는 사용자 그룹을 만들고, 오픈웹의 모든 SNS 활용 영역과 댓글 영역을 LiveRe로 대체하도록 개발·적용했습니다.
+- → 금융상품마다 의견을 낼 때 KB국민은행 공인인증서 로그인이 필요했던 것과 달리, 사용자 그룹으로 묶인 SNS 계정 인증만으로 의견을 낼 수 있게 해 참여를 활성화했습니다.
+
+#### KB국민은행 금융서비스 드림톡 LiveRe Ver.7 도입
+
+2011.04 – 2011.07 · SNS 연동 파트 PL · Front-end · Back-end 개발
+
+- KB국민은행 사용자 계정과 LiveRe의 SNS 계정 그룹을 연동해, 드림톡 적금 상품에서 자신이 목표한 금액을 홍보하고 다른 적금 사용자에게 응원하기·적금 후원 댓글로 적금 활동을 독려해 목표 달성을 유도하는 상품을 개발했습니다.
+- → 2014년까지 약 12,000여 개 드림톡 계좌와 누적 적금 총액 약 560억 원이 발생했습니다.
+
+#### LiveRe Ver.7 개발
+
+2011.01 – 2011.02 · Front-end · Back-end 개발
+
+- 웹표준에 맞게 Element를 최적화하고, 고객사별 디자인 커스터마이징이 가능한 형태로 Front-end 구조를 단순화한 Default Type을 개발해 제공했습니다. 고객사에 제공할 백엔드 단의 Select API도 개발했습니다.
+- 댓글 모듈 외에 SNS 포스팅·감정평가용 Widget과, 고객사 회원과 LiveRe 사용자의 SNS 그룹을 통합하는 SmartLogin을 개발해 제공했습니다.
+- → 이 시기부터 회사 수입이 급증하기 시작해 손익분기점에 근접했습니다.
+
+#### LiveRe Ver.6 개발
+
+2010.09 – 2010.10 · Front-end · Back-end 개발
+
+- 댓글 반응(공감/반대) 기능과 첨부(사진/동영상) 기능을 개발해 제공하고, 고객사 웹에 본격적으로 적용할 수 있는 기능과 형태로 상품화했습니다.
+- → Ver.6부터 각종 언론사와 기업들의 웹 댓글 영역을 대체해 나가기 시작했습니다.
+
+#### LiveRe Ver.5 Front-end 개발
+
+2010.05 – 2010.06 · Front-end 단독 개발 · 웹 퍼블리싱
+
+- Flash 기반으로 작성돼 PC에서만 쓸 수 있던 LiveRe Ver.4를 HTML로 전환했습니다. jQuery로 HTML DOM Element 구조를 잡고 제어 코드를 작성하며 CSS 스타일을 적용하는 웹 퍼블리싱을 담당했습니다.
+- → 모든 형태의 웹과 디바이스에서 어디서든 사용할 수 있게 되어, 기획·디자인 단계의 목적을 달성했습니다.
+
+## 학력
+
+- **인덕대학교 컴퓨터소프트웨어과** · 2005.03 – 2010.02
