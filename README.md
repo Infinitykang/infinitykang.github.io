@@ -1,4 +1,4 @@
-# 강다운 — Back-end Engineer
+# 강다운 — Product Engineer · Specializing in BE Dev. (Python / Django / FastAPI)
 
 > 경력기술서 (모노랩스 · 버드뷰 · 시지온)
 
